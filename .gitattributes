@@ -6,3 +6,6 @@
 *.patch text eol=lf
 
 evals/healer/ci/*-verbatim.txt -whitespace
+
+# Preserve verbatim public answer formatting.
+evals/healer/red_builds/B7/paired/*-verbatim.txt -whitespace
