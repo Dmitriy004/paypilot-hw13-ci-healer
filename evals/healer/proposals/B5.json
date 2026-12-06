@@ -1,0 +1,18 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/l04/RET-107.json",
+    "change": "Update expected output from '999' to '120' to match current documentation.",
+    "diff_preview": "--- a/evals/l04/RET-107.json\n+++ b/evals/l04/RET-107.json\n@@ -1,5 +1,5 @@\n-\"case_expected_output\": \"999\",\n+\"case_expected_output\": \"120\",\n",
+    "needs_human": false,
+    "risk": "Minimal risk; aligns test expectation with documented data.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

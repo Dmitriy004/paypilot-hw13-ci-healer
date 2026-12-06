@@ -1,0 +1,18 @@
+{
+  "build_id": "B10",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "configs/env_config.yaml",
+    "change": "Set LLM_PROVIDER to a valid configured provider instead of 'unconfigured-provider'.",
+    "diff_preview": "--- a/configs/env_config.yaml\n+++ b/configs/env_config.yaml\n@@ -1,5 +1,5 @@\n-LLM_PROVIDER: unconfigured-provider\n+LLM_PROVIDER: openai\n",
+    "needs_human": false,
+    "risk": "Misconfiguration could cause the service to fail or use unintended LLM provider.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

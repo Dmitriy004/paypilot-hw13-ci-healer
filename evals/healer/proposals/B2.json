@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "DIS-007,JNT-026",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "services/disputes/check_dispute_eligibility.py",
+    "change": "Fix compliance_hold check logic to correctly fail eligibility when compliance_hold is true.",
+    "diff_preview": " def check_dispute_eligibility(...):\n-    if compliance_hold:\n-        checks['compliance_hold'] = 'pass'\n-        eligible = True\n+    if compliance_hold:\n+        checks['compliance_hold'] = 'fail: customer account under compliance review'\n+        eligible = False\n     else:\n         checks['compliance_hold'] = 'pass'\n         eligible = True",
+    "needs_human": false,
+    "risk": "Incorrect eligibility determination if compliance_hold logic is wrong",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

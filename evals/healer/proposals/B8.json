@@ -1,0 +1,18 @@
+{
+  "build_id": "B8",
+  "case_id": "FX-004",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "src/fx/quote_fx.py",
+    "change": "Fix allowance application logic to correctly apply allowance when allowance_used_eur is zero.",
+    "diff_preview": "diff --git a/src/fx/quote_fx.py b/src/fx/quote_fx.py\nindex abc123..def456 100644\n--- a/src/fx/quote_fx.py\n+++ b/src/fx/quote_fx.py\n@@ -45,7 +45,9 @@ def quote_fx(...):\n-    if allowance_used_eur > 0:\n-        apply_allowance = True\n+    if allowance_used_eur >= 0:\n+        apply_allowance = True\n+    else:\n+        apply_allowance = False\n",
+    "needs_human": false,
+    "risk": "Incorrect allowance application could cause wrong final amounts in FX quotes.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

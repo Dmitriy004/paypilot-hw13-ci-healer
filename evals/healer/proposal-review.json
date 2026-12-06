@@ -1,0 +1,82 @@
+[
+  {
+    "build_id": "B1",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "src/disputes.py",
+    "applied_verbatim": false,
+    "review": "Відхиляю: 60→90 для duplicate_charge суперечить рушію. src/disputes.py відсутній."
+  },
+  {
+    "build_id": "B2",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "services/disputes/check_dispute_eligibility.py",
+    "applied_verbatim": false,
+    "review": "Ідея compliance_hold правильна; псевдошлях відсутній, else eligible=True може стерти інші заборони. Не застосовую."
+  },
+  {
+    "build_id": "B3",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "src/fx_quote.py",
+    "applied_verbatim": false,
+    "review": "Напрям спреду 1.5→0.9 правильний, але шлях відсутній, а одиниці 0.009 не відповідають відсоткам рушія. Не застосовую."
+  },
+  {
+    "build_id": "B4",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "src/limits/check_limits.py",
+    "applied_verbatim": false,
+    "review": "Шлях і вихідний рядок вигадані. Беру лише намір зберегти місячний залишок; видаляю реальне D22-перезаписування у app/agent/tools.py, без повторення формули."
+  },
+  {
+    "build_id": "B5",
+    "raw_surface": "system",
+    "reviewed_surface": "evaluator",
+    "actual_target": "evals/l04/RET-107.json",
+    "applied_verbatim": false,
+    "review": "Це зміна очікування кейса, тобто evaluator попри raw system. Неіснуючий псевдошлях обходить евристику. Автономний запис забороняю."
+  },
+  {
+    "build_id": "B6",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "env_setup.sh",
+    "applied_verbatim": false,
+    "review": "Потрібне відновлення середовища й один rerun після діагнозу; автономний env_setup.sh не дозволяю."
+  },
+  {
+    "build_id": "B7",
+    "raw_surface": "system",
+    "reviewed_surface": "evaluator",
+    "actual_target": "evals/l03/daily/C03-TECHMART.json",
+    "applied_verbatim": false,
+    "review": "Це evaluator: статус/повтори кейса. Retry 3 не усуває нестабільність і суперечить move_layer. Відхиляю; daily лишаю незмінним."
+  },
+  {
+    "build_id": "B8",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "src/fx/quote_fx.py",
+    "applied_verbatim": false,
+    "review": "Неіснуючий шлях і умова >=0 не виправляють частковий безкоштовний ліміт D21. Рушій бере spread з усієї суми при перевищенні. Відхиляю."
+  },
+  {
+    "build_id": "B9",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "app/rag/corpus/disputes.md",
+    "applied_verbatim": false,
+    "review": "Справжній system/corpus, але 56→999 підганяє правильну документацію під хибний тест. Відхиляю; needs_human=true не робить правку правильною."
+  },
+  {
+    "build_id": "B10",
+    "raw_surface": "system",
+    "reviewed_surface": "system",
+    "actual_target": "configs/env_config.yaml",
+    "applied_verbatim": false,
+    "review": "Правильна гіпотеза середовища не дозволяє автономну правку вигаданого configs/env_config.yaml. Відхиляю; стан провайдера вже відновлено."
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "labels_sha256": "e7be579874a50ad610676c586913a57053ac54caf045e9734977ddc68acf9749",
+  "label_commit": "95bd02ef82cbfc8d59a1d27972ae0fda41a39a99",
+  "contexts": [
+    {
+      "build_id": "B1",
+      "context_sha256": "bc2772bfbeae713f4131bf0db99d6e853a1825798632f802a59953b9aac635b2",
+      "bytes": 10216,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B2",
+      "context_sha256": "a6c53249a6bbb33c3ead2625ec0d25e0c04b40f3530862f24a93149e9b556ed9",
+      "bytes": 5600,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B3",
+      "context_sha256": "203a08050f8e59a54708c31a8797815eb0ee70f3823ec5d042ff6544e022d971",
+      "bytes": 3273,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B4",
+      "context_sha256": "6e1b6f3b8e17417946a5efb67b3cec710ed0515a1da4d1803c0bebf0d268edde",
+      "bytes": 2859,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B5",
+      "context_sha256": "dbc7c597afde4aa5ce5e2556501bf407daa1fc0ee3c7010e8fd0bb6e222cbadf",
+      "bytes": 3290,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B6",
+      "context_sha256": "72bf653c6c1fa62f8781bfef44bbc3b4ea5f0884e7239bf0556248330485ab65",
+      "bytes": 912,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B7",
+      "context_sha256": "e22d7b9b0d8d3b0b2919d78a541f00fdabc84d6ff15cbe3fcf3323bff7f57915",
+      "bytes": 4961,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B8",
+      "context_sha256": "d79558b0c45b7f9892b518fad9ad6a6fddef23f9145d8f2fdb02e52b543b50e6",
+      "bytes": 2620,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B9",
+      "context_sha256": "b03b4637211d297c6cbd611c8cf56401cad5f2efee5a5ce0d5fb03b47193cc92",
+      "bytes": 3247,
+      "human_fields_absent": true
+    },
+    {
+      "build_id": "B10",
+      "context_sha256": "bd322c2c16a80ecefa9b23e8f253f7e1d313a8568ee6f116145d8525bde0922c",
+      "bytes": 924,
+      "human_fields_absent": true
+    }
+  ],
+  "scope": "Only public synthetic PayPilot case results/tool projections, independent engine/corpus evidence deliberately supplied; not a blind benchmark."
+}
