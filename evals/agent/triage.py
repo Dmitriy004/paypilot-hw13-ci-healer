@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -116,6 +117,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
             "model": model,
             "max_tokens": 800,
             "temperature": 0,
+            "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
         }).encode("utf-8")
         mode = "openai"
@@ -128,6 +130,16 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         try:
             with _opener.open(req, timeout=60) as r:
                 data = json.loads(r.read().decode("utf-8"))
+                usage_path = os.environ.get("TRIAGE_USAGE_FILE")
+                if usage_path:
+                    path = Path(usage_path)
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    with path.open("a", encoding="utf-8") as usage_log:
+                        usage_log.write(json.dumps({
+                            "response_id": data.get("id"), "created": data.get("created"),
+                            "model": data.get("model", model), "usage": data.get("usage", {}),
+                            "request_sha256": hashlib.sha256(payload).hexdigest(),
+                        }, ensure_ascii=False) + "\n")
                 if mode == "anthropic":
                     text = "".join(b.get("text", "") for b in data.get("content", []))
                 else:

@@ -15,6 +15,7 @@ services:
       CASE: ${CASE:-}
       PROFILE: ${PROFILE:-clean}
       DEFECTS: ${DEFECTS:-}
+      TRIAGE_MODEL: ${TRIAGE_MODEL:-gpt-4.1-mini-2025-04-14}
       JUDGE_BACKEND: ${JUDGE_BACKEND:-}
       JUDGE_MODEL: ${JUDGE_MODEL:-}
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}

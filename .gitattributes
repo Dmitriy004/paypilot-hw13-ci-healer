@@ -2,3 +2,7 @@
 *.yml text eol=lf
 *.jsonl text eol=lf
 *.json text eol=lf
+
+*.patch text eol=lf
+
+evals/healer/ci/*-verbatim.txt -whitespace

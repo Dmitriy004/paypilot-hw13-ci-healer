@@ -26,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
+      STAND_DIR: ${{ github.workspace }}/.task/l14-dependencies/stand
+      L14_APPLY_SYSTEM_FIX: "0"
       GATE: daily
       PROFILE: clean
       DEFECTS: ""
@@ -35,6 +37,8 @@ jobs:
           persist-credentials: false
       - name: Prepare pinned dependencies (no secrets)
         run: bash scripts/ci_bootstrap_stand.sh --prepare-only
+      - name: Offline runner and artifact tests (no model)
+        run: docker compose run --rm --entrypoint pytest eval tests -q
       - name: Smoke check (--dry-run)
         run: docker compose run --rm eval --dry-run
       - name: Start pinned stand (agent secret only)
@@ -46,14 +50,15 @@ jobs:
       - name: Validate aggregate report and traces
         if: always()
         run: python scripts/check_ci_report.py
+      - name: Project public trace artifact
+        if: always()
+        run: python scripts/project_ci_artifact.py
       - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-report
-          path: |
-            reports/run-*.json
-            reports/traces/
+          path: .task/public-eval-report/
           if-no-files-found: error
           retention-days: 90
   release:
@@ -109,13 +114,11 @@ jobs:
         with:
           name: eval-report
           path: reports
-      - name: Run CI triage review
+      - name: Run reviewed CI triage (model key only)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TRIAGE_MODEL: gpt-4.1-mini-2025-04-14
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          TRIAGE_USAGE_FILE: .task/triage-usage.jsonl
           PR_BODY: ${{ github.event.pull_request.body }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_ID: ${{ github.run_id }}
@@ -123,17 +126,24 @@ jobs:
           mapfile -t REPORTS < <(find reports -maxdepth 1 -name 'run-*.json' -type f)
           test "${#REPORTS[@]}" -eq 1
           python3 evals/agent/triage.py review \
-            --report "${REPORTS[0]}" \
+            --report "$GITHUB_WORKSPACE/${REPORTS[0]}" \
             --run-id "$RUN_ID" \
             --artifact-url "$RUN_URL" \
             --pr-context "$PR_BODY" \
             --out triage-comment.md
-          gh pr comment "$PR_NUMBER" --body-file triage-comment.md
+      - name: Publish comment (no model key)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file triage-comment.md
       - name: Retain triage comment
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: triage-comment
-          path: triage-comment.md
+          path: |
+            triage-comment.md
+            .task/triage-usage.jsonl
           if-no-files-found: warn
           retention-days: 90
