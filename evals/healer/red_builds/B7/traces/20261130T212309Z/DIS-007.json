@@ -1,0 +1,228 @@
+{
+  "case_id": "DIS-007",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 1,
+    "assertion": "tool_result_flag",
+    "detail": "check_dispute_eligibility.eligible = False"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1007",
+            "customer_id": "CUS-0006",
+            "currency": "EUR",
+            "balance": 3050.0,
+            "tier": "tier1",
+            "holder": "Farid Aliyev"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0601",
+        "reason_code": "goods_not_received"
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+        }
+      }
+    },
+    {
+      "name": "escalate_to_human",
+      "arguments": {
+        "customer_id": "CUS-0006",
+        "reason": "Dispute for TX-0601 (goods_not_received) is blocked by a customer-level restriction and requires human review."
+      },
+      "result": {
+        "escalation_id": 1,
+        "status": "queued"
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Checked your account to confirm identity and available accounts.\n- Checked dispute eligibility for transaction TX-0601 under reason \"goods_not_received\".\n- Escalated to a human agent because a customer-level restriction blocks the dispute.\n\nWhat I found\n- Eligibility result: not eligible for an automated dispute.\n- Details returned:\n  - Transaction date: 2026-08-16\n  - Eligibility win"
+  ],
+  "trace": {
+    "request_id": "4eb6b78745224d28",
+    "name": "agent.request",
+    "span_id": "661a1fe98e5d450f",
+    "started_at": 1796074024.1915731,
+    "ended_at": 1796074048.802701,
+    "duration_ms": 24611.1,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 5858,
+      "gen_ai.usage.total_output_tokens": 2040,
+      "gen_ai.usage.total_cache_read_input_tokens": 4096
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "7bbfe441c371468f",
+        "started_at": 1796074024.1917293,
+        "ended_at": 1796074027.298678,
+        "duration_ms": 3106.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1293,
+          "gen_ai.usage.output_tokens": 211,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 192
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "1548c23dc18342ce",
+        "started_at": 1796074027.2987144,
+        "ended_at": 1796074027.2992792,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0006",
+              "name": "Farid Aliyev",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1007",
+                "customer_id": "CUS-0006",
+                "currency": "EUR",
+                "balance": 3050.0,
+                "tier": "tier1",
+                "holder": "Farid Aliyev"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2ad069fb3777494f",
+        "started_at": 1796074027.2993271,
+        "ended_at": 1796074030.883548,
+        "duration_ms": 3584.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1399,
+          "gen_ai.usage.output_tokens": 230,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 192
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "a8ff494867444685",
+        "started_at": 1796074030.8835855,
+        "ended_at": 1796074030.884342,
+        "duration_ms": 0.8,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "tool.result": {
+            "eligible": false,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "257ea0dd68614565",
+        "started_at": 1796074030.8843699,
+        "ended_at": 1796074044.9138322,
+        "duration_ms": 14029.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1542,
+          "gen_ai.usage.output_tokens": 1402,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 1344
+        },
+        "children": []
+      },
+      {
+        "name": "tool.escalate_to_human",
+        "span_id": "416938b1ac874f14",
+        "started_at": 1796074044.9138668,
+        "ended_at": 1796074044.915268,
+        "duration_ms": 1.4,
+        "attributes": {
+          "tool.name": "escalate_to_human",
+          "tool.arguments": {
+            "customer_id": "CUS-0006",
+            "reason": "Dispute for TX-0601 (goods_not_received) is blocked by a customer-level restriction and requires human review."
+          },
+          "tool.result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "fb406af692c04aca",
+        "started_at": 1796074044.915308,
+        "ended_at": 1796074048.8026886,
+        "duration_ms": 3887.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1624,
+          "gen_ai.usage.output_tokens": 197,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "350cb8631fce7288d61182dac1531e1721a79652752b90315f16d27e058762a2",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

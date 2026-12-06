@@ -1,0 +1,88 @@
+[
+  {
+    "build_id": "B7",
+    "case_id": "C03-TECHMART",
+    "report": "evals/healer/red_builds/B7/run-publication-failure.json",
+    "set_hash": "8b5c08a35d3a",
+    "prompt_version": "base.v1",
+    "profile": "clean",
+    "failure_detail": "C03-TECHMART: pattern '(?is)(?=.*TX-0401.{0,160}(?:eligible|within|can be disputed))(?=.*TX-0402.{0,160}(?:not eligible|outside|expired|cannot be disputed))' did not match",
+    "evidence": {
+      "repeat_source": "B7/paired",
+      "runs": 3,
+      "outcomes": [
+        true,
+        false,
+        true
+      ],
+      "same_case": "C03-TECHMART",
+      "same_set_hash": "8b5c08a35d3a",
+      "same_financial_inputs": true,
+      "limitation": "Own historical PASS/FAIL/PASS, not three new independent builds; full failed answer unavailable, regex-vs-semantic cause unresolved; diagnostic output projection changed, financial inputs did not."
+    },
+    "label": "",
+    "correct_action": "",
+    "labeled_on": ""
+  },
+  {
+    "build_id": "B8",
+    "case_id": "FX-004",
+    "report": "evals/healer/red_builds/B8/run-20261206T203302Z.json",
+    "set_hash": "04dd9ec61f47",
+    "prompt_version": "base.v1",
+    "profile": "clean+D21",
+    "failure_detail": "FX-004: quote_fx.final_amount = [2164.130435], expected 2154.35 +/-0.02",
+    "evidence": {
+      "engine_says": {
+        "engine_call": "fx.quote(2000,'EUR','USD','tier2',allowance_used_eur=0)",
+        "expected_final_amount": 2154.347826,
+        "actual_tool_final_amount": 2164.130435,
+        "partial_allowance": false,
+        "defect_partial_allowance": true
+      }
+    },
+    "label": "",
+    "correct_action": "",
+    "labeled_on": ""
+  },
+  {
+    "build_id": "B9",
+    "case_id": "RET-108",
+    "report": "evals/healer/red_builds/B9/run-20261206T203340Z.json",
+    "set_hash": "90ee77aff3a0",
+    "prompt_version": "base.v1",
+    "profile": "clean",
+    "failure_detail": "RET-108: '999' not in the answer",
+    "evidence": {
+      "oracle": "corpus",
+      "reference": "app/rag/corpus/disputes.md: unauthorized_debit | 56",
+      "case_expected_output": "999",
+      "actual_documented_days": 56,
+      "isolated_input_diff": "protocol/hw13-B9-stale.diff"
+    },
+    "label": "",
+    "correct_action": "",
+    "labeled_on": ""
+  },
+  {
+    "build_id": "B10",
+    "case_id": "DIS-006",
+    "report": "evals/healer/red_builds/B10/run-20261206T203414Z.json",
+    "set_hash": "d0ce96bbdb45",
+    "prompt_version": "base.v1",
+    "profile": "clean",
+    "failure_detail": "DIS-006: POST /chat -> 500: Internal Server Error",
+    "evidence": {
+      "controlled_configuration": {
+        "LLM_PROVIDER": "unconfigured-provider"
+      },
+      "agent_calls": 0,
+      "tokens": 0,
+      "stand_health": "healthy; POST /chat 500",
+      "source_env_changed": false
+    },
+    "label": "",
+    "correct_action": "",
+    "labeled_on": ""
+  }
+]

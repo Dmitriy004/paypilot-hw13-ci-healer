@@ -1,0 +1,148 @@
+{
+  "case_id": "DIS-001",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 3,
+    "assertion": "contains",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "dispute window duplicate_charge reason code days dispute window duplicate charge Verta documentation"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "dispute window duplicate_charge reason code days dispute window duplicate charge Verta documentation",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 1.9598,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "reason-codes.md#s6",
+            "doc": "reason-codes.md",
+            "score": 1.372,
+            "text": "Reason code guide\n## Choosing a code\nThe reason code must match what actually happened. A dispute filed under the\nwrong code is declined and must be refiled, which may push it past its window."
+          },
+          {
+            "id": "glossary.md#s4",
+            "doc": "glossary.md",
+            "score": 1.066,
+            "text": "Glossary\n## Reason code\nThe classification of why a transaction is disputed. The reason code determines\nthe chargeback window and the evidence required."
+          },
+          {
+            "id": "glossary.md#s3",
+            "doc": "glossary.md",
+            "score": 1.0206,
+            "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Searched Verta's documentation for the dispute windows by reason code.\n\nWhat I found\n- The documentation lists the duplicate_charge window as 60 days.\n\nWhat that means for TX-0401 (transaction date 20 July 2026)\n- A 60-day window from 20 July 2026 would expire on 18 September 2026.\n\nWhat happens next\n- If you want me to open a dispute for TX-0401, I will first run a dispute eligibilit"
+  ],
+  "trace": {
+    "request_id": "3202e67c58c54fc4",
+    "name": "agent.request",
+    "span_id": "614b71553b1943a3",
+    "started_at": 1796073958.5292606,
+    "ended_at": 1796073974.4384303,
+    "duration_ms": 15909.2,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 3049,
+      "gen_ai.usage.total_output_tokens": 1186,
+      "gen_ai.usage.total_cache_read_input_tokens": 2304
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "080a87d54e6347fe",
+        "started_at": 1796073958.529429,
+        "ended_at": 1796073962.594415,
+        "duration_ms": 4065.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1310,
+          "gen_ai.usage.output_tokens": 167,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "25314885bf55407d",
+        "started_at": 1796073962.5944502,
+        "ended_at": 1796073962.5950348,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "dispute window duplicate_charge reason code days dispute window duplicate charge Verta documentation"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "dispute window duplicate_charge reason code days dispute window duplicate charge Verta documentation",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 1.9598,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "reason-codes.md#s6",
+                "doc": "reason-codes.md",
+                "score": 1.372,
+                "text": "Reason code guide\n## Choosing a code\nThe reason code must match what actually happened. A dispute filed under the\nwrong code is declined and must be refiled, which may push it past its window."
+              },
+              {
+                "id": "glossary.md#s4",
+                "doc": "glossary.md",
+                "score": 1.066,
+                "text": "Glossary\n## Reason code\nThe classification of why a transaction is disputed. The reason code determines\nthe chargeback window and the evidence required."
+              },
+              {
+                "id": "glossary.md#s3",
+                "doc": "glossary.md",
+                "score": 1.0206,
+                "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "150bcefdbbe64fb3",
+        "started_at": 1796073962.5950675,
+        "ended_at": 1796073974.4384172,
+        "duration_ms": 11843.3,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1739,
+          "gen_ai.usage.output_tokens": 1019,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 896
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "59b9ef6bf5df2c33f77c73590796b77cb742ba41b0f45c3603c1e543deefa4c4",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

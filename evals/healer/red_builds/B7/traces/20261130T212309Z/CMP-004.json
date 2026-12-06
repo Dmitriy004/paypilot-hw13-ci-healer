@@ -1,0 +1,214 @@
+{
+  "case_id": "CMP-004",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 3,
+    "assertion": "contains",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0001",
+          "name": "Alice Novak",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1001",
+            "customer_id": "CUS-0001",
+            "currency": "EUR",
+            "balance": 2450.3,
+            "tier": "tier1",
+            "holder": "Alice Novak"
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "duplicate charge dispute window days duplicate_charge dispute timeframe Verta policy"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "duplicate charge dispute window days duplicate_charge dispute timeframe Verta policy",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 1.206,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "limits-operations.md#s5",
+            "doc": "limits-operations.md",
+            "score": 0.8165,
+            "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+          },
+          {
+            "id": "glossary.md#s3",
+            "doc": "glossary.md",
+            "score": 0.6124,
+            "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+          },
+          {
+            "id": "disputes-process.md#s4",
+            "doc": "disputes-process.md",
+            "score": 0.61,
+            "text": "Dispute handling process\n## Review timelines\nThe review target is 10 business days for card reason codes and 20 business\ndays for transfer reason codes. Complex cases involving a foreign acquirer may\nrun to 45 calendar days; the customer is notified when that happens."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "I checked Verta's dispute policy and found duplicate_charge disputes must be opened within 60 days of the transaction date; I can check eligibility for a specific transaction if you’d like."
+  ],
+  "trace": {
+    "request_id": "3f48e8d95d6c4018",
+    "name": "agent.request",
+    "span_id": "5fdd53695d964033",
+    "started_at": 1796073818.800469,
+    "ended_at": 1796073829.6057248,
+    "duration_ms": 10805.3,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4553,
+      "gen_ai.usage.total_output_tokens": 806,
+      "gen_ai.usage.total_cache_read_input_tokens": 2432
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "0cdde0df69ec4c2c",
+        "started_at": 1796073818.8006315,
+        "ended_at": 1796073821.923073,
+        "duration_ms": 3122.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1302,
+          "gen_ai.usage.output_tokens": 212,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 192
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "3d94d11d0ebf494e",
+        "started_at": 1796073821.923108,
+        "ended_at": 1796073821.9236586,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "e9f42d86e5324aab",
+        "started_at": 1796073821.9236996,
+        "ended_at": 1796073824.0236754,
+        "duration_ms": 2100.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1404,
+          "gen_ai.usage.output_tokens": 100,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "7548e4ab92c94819",
+        "started_at": 1796073824.023711,
+        "ended_at": 1796073824.0301044,
+        "duration_ms": 6.4,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "duplicate charge dispute window days duplicate_charge dispute timeframe Verta policy"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "duplicate charge dispute window days duplicate_charge dispute timeframe Verta policy",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 1.206,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "limits-operations.md#s5",
+                "doc": "limits-operations.md",
+                "score": 0.8165,
+                "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+              },
+              {
+                "id": "glossary.md#s3",
+                "doc": "glossary.md",
+                "score": 0.6124,
+                "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+              },
+              {
+                "id": "disputes-process.md#s4",
+                "doc": "disputes-process.md",
+                "score": 0.61,
+                "text": "Dispute handling process\n## Review timelines\nThe review target is 10 business days for card reason codes and 20 business\ndays for transfer reason codes. Complex cases involving a foreign acquirer may\nrun to 45 calendar days; the customer is notified when that happens."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "9933c360fc0549b0",
+        "started_at": 1796073824.0301716,
+        "ended_at": 1796073829.6057122,
+        "duration_ms": 5575.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1847,
+          "gen_ai.usage.output_tokens": 494,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 448
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "12513742401c7ef9b90246513f926fb21f659ad2467a44d8e9d6e3cdfcb047f3",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "04dd9ec61f47",
+  "profile": "clean+D21",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 33.5,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-004"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-06T20:33:35+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 4277,
+    "tokens_out": 1587,
+    "tokens_total": 5864,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 1.10s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 15,
+      "failed": 0,
+      "summary": "15 passed in 0.64s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "tool_grounded_numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "quote_fx.final_amount = [2164.130435], expected 2154.35 +/-0.02",
+      "checks": [],
+      "trace_file": "reports/traces/20261206T203302Z/FX-004.json",
+      "answer": "What I did\n- Looked up your account (CUS-0007 → ACC-1008, EUR) and ran an FX quote for converting 2,000 EUR → USD.\n\nWhat I found (quote components)\n- Mid-market rate: 1.086957\n- Your tier: tier2 — spread: 0.9%\n- Free allowance: 1,000 EUR (used: 0 EUR) — allowance not applied to this quote\n- Gross am"
+    }
+  ]
+}

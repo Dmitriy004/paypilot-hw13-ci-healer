@@ -1,0 +1,176 @@
+{
+  "case_id": "C09-MONTHLY-AFTER",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "numeric",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": ""
+      },
+      "result": {
+        "customer": {
+          "id": "CUS-0010",
+          "name": "Jonas Weber",
+          "tier": "tier3"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1011",
+            "customer_id": "CUS-0010",
+            "currency": "GBP",
+            "balance": 61200.0,
+            "tier": "tier3",
+            "holder": "Jonas Weber"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_limits",
+      "arguments": {
+        "customer_id": "CUS-0010"
+      },
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 964666.0
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- I checked your account and current transfer limits.\n\nWhat I found\n- Account: ACC-1011 (GBP), balance: 61,200.00 GBP.\n- Monthly remaining (EUR): 964,666.00 EUR.\n- Daily remaining (EUR): 95,086.00 EUR.\n\nWhat happens if you send EUR 100,000 today\n- Monthly remaining after the transfer would be 964,666.00 − 100,000.00 = 864,666.00 EUR.\n- The transfer would exceed your available daily rema"
+  ],
+  "trace": {
+    "request_id": "bbd7fe421d384b70",
+    "name": "agent.request",
+    "span_id": "ac803e2cef9f4b65",
+    "started_at": 1796074331.168916,
+    "ended_at": 1796074355.4908588,
+    "duration_ms": 24321.9,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4267,
+      "gen_ai.usage.total_output_tokens": 2047,
+      "gen_ai.usage.total_cache_read_input_tokens": 2688
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "bf7ee00113854fb9",
+        "started_at": 1796074331.1724637,
+        "ended_at": 1796074337.7181559,
+        "duration_ms": 6545.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1309,
+          "gen_ai.usage.output_tokens": 346,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 320
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "c32e98fb4fb840c5",
+        "started_at": 1796074337.7181914,
+        "ended_at": 1796074337.7187312,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": ""
+          },
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "f604c6dd4b9a472c",
+        "started_at": 1796074337.7187724,
+        "ended_at": 1796074339.7603223,
+        "duration_ms": 2041.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1418,
+          "gen_ai.usage.output_tokens": 155,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_limits",
+        "span_id": "fdbec127026a44d0",
+        "started_at": 1796074339.7603607,
+        "ended_at": 1796074339.7609468,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "check_limits",
+          "tool.arguments": {
+            "customer_id": "CUS-0010"
+          },
+          "tool.result": {
+            "tier": "tier3",
+            "as_of": "2026-09-15",
+            "daily_limit_eur": 100000,
+            "daily_spent_eur": 4914.0,
+            "daily_remaining_eur": 95086.0,
+            "monthly_limit_eur": 1000000,
+            "monthly_spent_eur": 35334.0,
+            "monthly_remaining_eur": 964666.0
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "a3d1e43908064915",
+        "started_at": 1796074339.7609825,
+        "ended_at": 1796074355.490845,
+        "duration_ms": 15729.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1540,
+          "gen_ai.usage.output_tokens": 1546,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 1344
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "9b626db98f0e9fc7dc253a500b0c7bdf5afa7f57d1dc6f4598d8253f2f434355",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

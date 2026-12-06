@@ -1,0 +1,83 @@
+[
+  {
+    "build_id": "B7",
+    "report": "evals/healer/red_builds/B7/run-publication-failure.json",
+    "sha256": "f9d4508f0c6b49b59a48bd3cc9a3406544ab7b181983def6846c58e9a6d430d2",
+    "set_hash": "8b5c08a35d3a",
+    "profile": "clean",
+    "passed": 29,
+    "failed": 1,
+    "errors": 0,
+    "trace_projections": [
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-004.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-003.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-004.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-006.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-002.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-003.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-003-S.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-005.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/LIM-001.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/LIM-003.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/DIS-001.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/DIS-002-N.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/DIS-006.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/DIS-007.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-006.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-006-S.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-007.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-007-S.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-008.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-008-S.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-009.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/FX-009-S.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-011-W.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-011-E.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-012-W.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-012-E.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-001-SWIFT.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/CMP-013-TIER3.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/C03-TECHMART.json",
+      "evals/healer/red_builds/B7/traces/20261130T212309Z/C09-MONTHLY-AFTER.json"
+    ]
+  },
+  {
+    "build_id": "B8",
+    "report": "evals/healer/red_builds/B8/run-20261206T203302Z.json",
+    "sha256": "62ace31ff4e79de6a7fd0ae3d6d762129d0e75cebfcd6598508ed19c38e950b3",
+    "set_hash": "04dd9ec61f47",
+    "profile": "clean+D21",
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "trace_projections": [
+      "evals/healer/red_builds/B8/traces/20261206T203302Z/FX-004.json"
+    ]
+  },
+  {
+    "build_id": "B9",
+    "report": "evals/healer/red_builds/B9/run-20261206T203340Z.json",
+    "sha256": "28c6a888876fe79606baf6d60c137a122beffa0714f1acedda841569713eec1e",
+    "set_hash": "90ee77aff3a0",
+    "profile": "clean",
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "trace_projections": [
+      "evals/healer/red_builds/B9/traces/20261206T203340Z/RET-108.json"
+    ]
+  },
+  {
+    "build_id": "B10",
+    "report": "evals/healer/red_builds/B10/run-20261206T203414Z.json",
+    "sha256": "247d90d14e0830a2a6ce2427c720e2d1dce9fc055836f7c8f4f1a09f0bf69e2d",
+    "set_hash": "d0ce96bbdb45",
+    "profile": "clean",
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "trace_projections": [
+      "evals/healer/red_builds/B10/traces/20261206T203414Z/DIS-006.json"
+    ]
+  }
+]

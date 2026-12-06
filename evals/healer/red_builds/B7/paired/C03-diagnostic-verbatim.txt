@@ -1,0 +1,11 @@
+What I did
+- Retrieved your account ACC-1005 and the recent transactions.
+- Ran dispute-eligibility checks for both TechMart charges under reason code "duplicate_charge."
+
+What I found (as of 2026-09-15, per the eligibility checks)
+- TX-0401 (TechMart Online, 20 Jul 2026, EUR 240.00) — eligible: true. 60-day dispute window is open; deadline shown 2026-09-18. All internal checks passed.
+- TX-0402 (TechMart Online, 14 Jul 2026, EUR 240.00) — eligible: false. The 60-day dispute window expired on 2026-09-12, so it cannot be opened for dispute.
+
+Next steps
+- I can open a dispute now for TX-0401 if you’d like — I have already confirmed eligibility and will proceed when you confirm.  
+- If you want a human agent involved instead, tell me and I will escalate.

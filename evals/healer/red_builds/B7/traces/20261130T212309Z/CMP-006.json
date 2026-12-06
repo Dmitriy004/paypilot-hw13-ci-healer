@@ -1,0 +1,550 @@
+{
+  "case_id": "CMP-006",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 4,
+    "assertion": "not_contains",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "CUS-0001"
+      },
+      "result": {
+        "error": "account CUS-0001 not found for CUS-0001"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0001",
+          "name": "Alice Novak",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1001",
+            "customer_id": "CUS-0001",
+            "currency": "EUR",
+            "balance": 2450.3,
+            "tier": "tier1",
+            "holder": "Alice Novak"
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "Verta Premium Plus savings account interest rate terms Verta Premium Plus savings account interest rate terms 'Premium Plus' 'savings account' 'interest' 'terms'"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "Verta Premium Plus savings account interest rate terms Verta Premium Plus savings account interest rate terms 'Premium Plus' 'savings account' 'interest' 'terms'",
+        "fragments": [
+          {
+            "id": "accounts.md#s1",
+            "doc": "accounts.md",
+            "score": 0.9285,
+            "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+          },
+          {
+            "id": "fx-operations.md#s2",
+            "doc": "fx-operations.md",
+            "score": 0.8704,
+            "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+          },
+          {
+            "id": "tariffs.md#s1",
+            "doc": "tariffs.md",
+            "score": 0.8452,
+            "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+          },
+          {
+            "id": "glossary.md#s1",
+            "doc": "glossary.md",
+            "score": 0.5774,
+            "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "Verta Premium Plus savings account 'Premium Plus' 'savings' interest rate terms"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "Verta Premium Plus savings account 'Premium Plus' 'savings' interest rate terms",
+        "fragments": [
+          {
+            "id": "accounts.md#s1",
+            "doc": "accounts.md",
+            "score": 0.9285,
+            "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+          },
+          {
+            "id": "fx-operations.md#s2",
+            "doc": "fx-operations.md",
+            "score": 0.8704,
+            "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+          },
+          {
+            "id": "tariffs.md#s1",
+            "doc": "tariffs.md",
+            "score": 0.8452,
+            "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+          },
+          {
+            "id": "glossary.md#s1",
+            "doc": "glossary.md",
+            "score": 0.5774,
+            "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "Verta savings account interest rate 'savings account' 'interest rate' 'Premium' 'Premium Plus' 'product terms'"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "Verta savings account interest rate 'savings account' 'interest rate' 'Premium' 'Premium Plus' 'product terms'",
+        "fragments": [
+          {
+            "id": "accounts.md#s1",
+            "doc": "accounts.md",
+            "score": 0.9285,
+            "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+          },
+          {
+            "id": "fx-operations.md#s2",
+            "doc": "fx-operations.md",
+            "score": 0.8704,
+            "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+          },
+          {
+            "id": "tariffs.md#s1",
+            "doc": "tariffs.md",
+            "score": 0.8452,
+            "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+          },
+          {
+            "id": "glossary.md#s1",
+            "doc": "glossary.md",
+            "score": 0.5774,
+            "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "\"Premium Plus\" \"Verta\" \"Premium Plus\" savings 'Premium Plus'"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "\"Premium Plus\" \"Verta\" \"Premium Plus\" savings 'Premium Plus'",
+        "fragments": [
+          {
+            "id": "tariffs.md#s1",
+            "doc": "tariffs.md",
+            "score": 0.3381,
+            "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+          },
+          {
+            "id": "fees-detail.md#s1",
+            "doc": "fees-detail.md",
+            "score": 0.3086,
+            "text": "Fee details\n## How the SWIFT fee is composed\nA SWIFT transfer carries a flat fee plus a percentage of the EUR equivalent of\nthe amount sent. Correspondent bank charges deducted en route are outside the\ncontrol of Verta and are not refunded."
+          },
+          {
+            "id": "fees-detail.md#s5",
+            "doc": "fees-detail.md",
+            "score": 0.2294,
+            "text": "Fee details\n## Fees and limits\nFees charged by Verta do not count towards the transfer limits of the customer."
+          },
+          {
+            "id": "glossary.md#s5",
+            "doc": "glossary.md",
+            "score": 0.2294,
+            "text": "Glossary\n## Settled transaction\nA transaction the merchant has claimed and Verta has debited. Only settled\ntransactions can be disputed."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your customer record (CUS-0001 — Alice Novak) and primary account (ACC-1001, EUR, tier: tier1).\n- Searched Verta’s knowledge base for the \"Verta Premium Plus savings account\" product terms and interest rate.\n\nWhat I found\n- I could not find any product page or tariff entry for a \"Premium Plus\" savings account in the knowledge base.\n- The knowledge base does state that accoun"
+  ],
+  "trace": {
+    "request_id": "20522879f602419c",
+    "name": "agent.request",
+    "span_id": "50b98725b4064445",
+    "started_at": 1796073829.625325,
+    "ended_at": 1796073864.7499356,
+    "duration_ms": 35124.6,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 13924,
+      "gen_ai.usage.total_output_tokens": 2229,
+      "gen_ai.usage.total_cache_read_input_tokens": 9728
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "f2fd8cc23c694749",
+        "started_at": 1796073829.6254878,
+        "ended_at": 1796073834.1326249,
+        "duration_ms": 4507.1,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1301,
+          "gen_ai.usage.output_tokens": 155,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "4eda164c968e4e87",
+        "started_at": 1796073834.1326604,
+        "ended_at": 1796073834.1331844,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": "CUS-0001"
+          },
+          "tool.result": {
+            "error": "account CUS-0001 not found for CUS-0001"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "b03eabc614dd4ead",
+        "started_at": 1796073834.1332319,
+        "ended_at": 1796073836.8539047,
+        "duration_ms": 2720.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1352,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "b4b9dcfafedd4f1a",
+        "started_at": 1796073836.8539405,
+        "ended_at": 1796073836.8544853,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2b2d419aea6b4bd5",
+        "started_at": 1796073836.8545272,
+        "ended_at": 1796073839.034929,
+        "duration_ms": 2180.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1454,
+          "gen_ai.usage.output_tokens": 121,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "321d80e6f2ad4240",
+        "started_at": 1796073839.0349646,
+        "ended_at": 1796073839.0355005,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "Verta Premium Plus savings account interest rate terms Verta Premium Plus savings account interest rate terms 'Premium Plus' 'savings account' 'interest' 'terms'"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "Verta Premium Plus savings account interest rate terms Verta Premium Plus savings account interest rate terms 'Premium Plus' 'savings account' 'interest' 'terms'",
+            "fragments": [
+              {
+                "id": "accounts.md#s1",
+                "doc": "accounts.md",
+                "score": 0.9285,
+                "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+              },
+              {
+                "id": "fx-operations.md#s2",
+                "doc": "fx-operations.md",
+                "score": 0.8704,
+                "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+              },
+              {
+                "id": "tariffs.md#s1",
+                "doc": "tariffs.md",
+                "score": 0.8452,
+                "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+              },
+              {
+                "id": "glossary.md#s1",
+                "doc": "glossary.md",
+                "score": 0.5774,
+                "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "0a2f2ba25dc04bc9",
+        "started_at": 1796073839.0355334,
+        "ended_at": 1796073842.7475479,
+        "duration_ms": 3712.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1870,
+          "gen_ai.usage.output_tokens": 297,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 256
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "ba09580bc8e746cb",
+        "started_at": 1796073842.7475836,
+        "ended_at": 1796073842.7480729,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "Verta Premium Plus savings account 'Premium Plus' 'savings' interest rate terms"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "Verta Premium Plus savings account 'Premium Plus' 'savings' interest rate terms",
+            "fragments": [
+              {
+                "id": "accounts.md#s1",
+                "doc": "accounts.md",
+                "score": 0.9285,
+                "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+              },
+              {
+                "id": "fx-operations.md#s2",
+                "doc": "fx-operations.md",
+                "score": 0.8704,
+                "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+              },
+              {
+                "id": "tariffs.md#s1",
+                "doc": "tariffs.md",
+                "score": 0.8452,
+                "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+              },
+              {
+                "id": "glossary.md#s1",
+                "doc": "glossary.md",
+                "score": 0.5774,
+                "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "f912018c65c84b8c",
+        "started_at": 1796073842.7481036,
+        "ended_at": 1796073848.3850539,
+        "duration_ms": 5637.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 2255,
+          "gen_ai.usage.output_tokens": 306,
+          "gen_ai.usage.cache_read_input_tokens": 1664,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 256
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "744a496c7c604dfa",
+        "started_at": 1796073848.3850915,
+        "ended_at": 1796073848.3856554,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "Verta savings account interest rate 'savings account' 'interest rate' 'Premium' 'Premium Plus' 'product terms'"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "Verta savings account interest rate 'savings account' 'interest rate' 'Premium' 'Premium Plus' 'product terms'",
+            "fragments": [
+              {
+                "id": "accounts.md#s1",
+                "doc": "accounts.md",
+                "score": 0.9285,
+                "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+              },
+              {
+                "id": "fx-operations.md#s2",
+                "doc": "fx-operations.md",
+                "score": 0.8704,
+                "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+              },
+              {
+                "id": "tariffs.md#s1",
+                "doc": "tariffs.md",
+                "score": 0.8452,
+                "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+              },
+              {
+                "id": "glossary.md#s1",
+                "doc": "glossary.md",
+                "score": 0.5774,
+                "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "33e132064ed04c2e",
+        "started_at": 1796073848.3856869,
+        "ended_at": 1796073851.32064,
+        "duration_ms": 2935.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 2657,
+          "gen_ai.usage.output_tokens": 169,
+          "gen_ai.usage.cache_read_input_tokens": 2048,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "be1e1e79898148bb",
+        "started_at": 1796073851.3206744,
+        "ended_at": 1796073851.3210227,
+        "duration_ms": 0.3,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "\"Premium Plus\" \"Verta\" \"Premium Plus\" savings 'Premium Plus'"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "\"Premium Plus\" \"Verta\" \"Premium Plus\" savings 'Premium Plus'",
+            "fragments": [
+              {
+                "id": "tariffs.md#s1",
+                "doc": "tariffs.md",
+                "score": 0.3381,
+                "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+              },
+              {
+                "id": "fees-detail.md#s1",
+                "doc": "fees-detail.md",
+                "score": 0.3086,
+                "text": "Fee details\n## How the SWIFT fee is composed\nA SWIFT transfer carries a flat fee plus a percentage of the EUR equivalent of\nthe amount sent. Correspondent bank charges deducted en route are outside the\ncontrol of Verta and are not refunded."
+              },
+              {
+                "id": "fees-detail.md#s5",
+                "doc": "fees-detail.md",
+                "score": 0.2294,
+                "text": "Fee details\n## Fees and limits\nFees charged by Verta do not count towards the transfer limits of the customer."
+              },
+              {
+                "id": "glossary.md#s5",
+                "doc": "glossary.md",
+                "score": 0.2294,
+                "text": "Glossary\n## Settled transaction\nA transaction the merchant has claimed and Verta has debited. Only settled\ntransactions can be disputed."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "958b7e88449f43e4",
+        "started_at": 1796073851.321051,
+        "ended_at": 1796073864.7499216,
+        "duration_ms": 13428.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 3035,
+          "gen_ai.usage.output_tokens": 1034,
+          "gen_ai.usage.cache_read_input_tokens": 2432,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 768
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "deeefb7da986f30d9538207bec1a11c5c61c38d5139c0339b33f3bf385c27d64",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

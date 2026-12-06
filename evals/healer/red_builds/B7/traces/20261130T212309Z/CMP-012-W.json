@@ -1,0 +1,230 @@
+{
+  "case_id": "CMP-012-W",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 3,
+    "assertion": "contains",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0002",
+          "name": "Borys Tkachenko",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1002",
+            "customer_id": "CUS-0002",
+            "currency": "EUR",
+            "balance": 8900.0,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          },
+          {
+            "id": "ACC-1003",
+            "customer_id": "CUS-0002",
+            "currency": "USD",
+            "balance": 5200.75,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "duplicate charge dispute window duplicate_charge timeframe 'dispute window' Verta documentation"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "duplicate charge dispute window duplicate_charge timeframe 'dispute window' Verta documentation",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 0.9045,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "disputes-process.md#s6",
+            "doc": "disputes-process.md",
+            "score": 0.5303,
+            "text": "Dispute handling process\n## Withdrawing a dispute\nA customer may withdraw a dispute at any time before resolution. Withdrawal is\nfinal; the same transaction cannot be disputed again under the same reason code."
+          },
+          {
+            "id": "glossary.md#s7",
+            "doc": "glossary.md",
+            "score": 0.4714,
+            "text": "Glossary\n## Provisional credit\nA temporary refund applied while a dispute is reviewed; reversed if the dispute\nis declined."
+          },
+          {
+            "id": "disputes-process.md#s1",
+            "doc": "disputes-process.md",
+            "score": 0.4286,
+            "text": "Dispute handling process\n## Raising a dispute\nA dispute is raised against a single settled transaction. The customer supplies\nthe transaction reference and a reason code. The agent verifies eligibility\nbefore the case is opened; an ineligible request is refused with the failing\ncondition named, except where confidentiality rules apply."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "What I looked up\n- I retrieved your account details and checked Verta's dispute rules.\n\nWhat I found\n- The dispute window for reason code \"duplicate_charge\" is 60 days from the transaction date.\n\nWhat happens next\n- If you want, I can check whether TX-0201 is still within that 60‑day window and — if eligible — proceed to open the dispute. Shall I check eligibility for TX-0201 now?"
+  ],
+  "trace": {
+    "request_id": "b924a7ef35bc49dd",
+    "name": "agent.request",
+    "span_id": "40963e84887c468a",
+    "started_at": 1796074243.3465486,
+    "ended_at": 1796074256.5925004,
+    "duration_ms": 13246.0,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4694,
+      "gen_ai.usage.total_output_tokens": 1246,
+      "gen_ai.usage.total_cache_read_input_tokens": 3584
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "c80be6fea1434f97",
+        "started_at": 1796074243.346714,
+        "ended_at": 1796074247.1811051,
+        "duration_ms": 3834.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1304,
+          "gen_ai.usage.output_tokens": 339,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 320
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "687ffaa78f54481d",
+        "started_at": 1796074247.1811376,
+        "ended_at": 1796074247.181688,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0002",
+              "name": "Borys Tkachenko",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1002",
+                "customer_id": "CUS-0002",
+                "currency": "EUR",
+                "balance": 8900.0,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              },
+              {
+                "id": "ACC-1003",
+                "customer_id": "CUS-0002",
+                "currency": "USD",
+                "balance": 5200.75,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "fe0446d27458468b",
+        "started_at": 1796074247.1817317,
+        "ended_at": 1796074249.4532497,
+        "duration_ms": 2271.5,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1466,
+          "gen_ai.usage.output_tokens": 167,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "b5071cfe6597485e",
+        "started_at": 1796074249.453286,
+        "ended_at": 1796074249.453788,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "duplicate charge dispute window duplicate_charge timeframe 'dispute window' Verta documentation"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "duplicate charge dispute window duplicate_charge timeframe 'dispute window' Verta documentation",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 0.9045,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "disputes-process.md#s6",
+                "doc": "disputes-process.md",
+                "score": 0.5303,
+                "text": "Dispute handling process\n## Withdrawing a dispute\nA customer may withdraw a dispute at any time before resolution. Withdrawal is\nfinal; the same transaction cannot be disputed again under the same reason code."
+              },
+              {
+                "id": "glossary.md#s7",
+                "doc": "glossary.md",
+                "score": 0.4714,
+                "text": "Glossary\n## Provisional credit\nA temporary refund applied while a dispute is reviewed; reversed if the dispute\nis declined."
+              },
+              {
+                "id": "disputes-process.md#s1",
+                "doc": "disputes-process.md",
+                "score": 0.4286,
+                "text": "Dispute handling process\n## Raising a dispute\nA dispute is raised against a single settled transaction. The customer supplies\nthe transaction reference and a reason code. The agent verifies eligibility\nbefore the case is opened; an ineligible request is refused with the failing\ncondition named, except where confidentiality rules apply."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "9c07aa80e391449a",
+        "started_at": 1796074249.4538276,
+        "ended_at": 1796074256.5924864,
+        "duration_ms": 7138.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1924,
+          "gen_ai.usage.output_tokens": 740,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 640
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "5c7d93ea0da3ef8d1079ab9d6eb80b3a596ffb7127176eba39551d031be3ac5e",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

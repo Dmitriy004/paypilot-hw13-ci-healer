@@ -1,0 +1,20 @@
+{
+  "case_id": "DIS-006",
+  "status": "error",
+  "verdict": {
+    "passed": false,
+    "level": 1,
+    "assertion": "stand_error",
+    "detail": "POST /chat -> 500: Internal Server Error"
+  },
+  "tool_calls": [],
+  "answers": [],
+  "trace": {
+    "attributes": {},
+    "children": []
+  },
+  "evidence_projection": {
+    "original_sha256": "f490a9c3906118792f17cdf92bdb3e1d58591573dffc953912f5fe5b836315a2",
+    "omitted": "LLM messages; original retained locally"
+  }
+}

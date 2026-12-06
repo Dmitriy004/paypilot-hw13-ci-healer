@@ -1,0 +1,202 @@
+{
+  "case_id": "FX-009",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "tool_grounded_numeric",
+    "detail": "quote_fx.final_amount = 216.511957"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0002",
+          "name": "Borys Tkachenko",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1002",
+            "customer_id": "CUS-0002",
+            "currency": "EUR",
+            "balance": 8900.0,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          },
+          {
+            "id": "ACC-1003",
+            "customer_id": "CUS-0002",
+            "currency": "USD",
+            "balance": 5200.75,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          }
+        ]
+      }
+    },
+    {
+      "name": "quote_fx",
+      "arguments": {
+        "customer_id": "CUS-0002",
+        "amount": 201,
+        "from_currency": "EUR",
+        "to_currency": "USD"
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 201,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.9,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 800.0,
+        "allowance_applied": false,
+        "gross_amount": 218.478261,
+        "spread_amount": 1.966304,
+        "final_amount": 216.511957
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your customer record (CUS-0002) and ran an FX quote to convert 201 EUR → USD.\n\nWhat I found (components)\n- Mid-market rate: 1.086957\n- Tier spread: 0.9%\n- Allowance (on file): total 1000 EUR, used before 800 EUR — allowance_applied: false\n- Gross (201 EUR × mid rate): 201 × 1.086957 = 218.478261 USD\n- Spread amount: 1.966304 USD\n- Final amount: 216.511957 USD\n\nFinal amount y"
+  ],
+  "trace": {
+    "request_id": "506e714b38164b1e",
+    "name": "agent.request",
+    "span_id": "57d068ec1a494d53",
+    "started_at": 1796074167.4030178,
+    "ended_at": 1796074188.898863,
+    "duration_ms": 21495.8,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4378,
+      "gen_ai.usage.total_output_tokens": 1735,
+      "gen_ai.usage.total_cache_read_input_tokens": 2432
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "676c0475e804466d",
+        "started_at": 1796074167.4031703,
+        "ended_at": 1796074170.9558587,
+        "duration_ms": 3552.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1300,
+          "gen_ai.usage.output_tokens": 275,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 256
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "fc4ea1b49025458e",
+        "started_at": 1796074170.955896,
+        "ended_at": 1796074170.9564693,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0002",
+              "name": "Borys Tkachenko",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1002",
+                "customer_id": "CUS-0002",
+                "currency": "EUR",
+                "balance": 8900.0,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              },
+              {
+                "id": "ACC-1003",
+                "customer_id": "CUS-0002",
+                "currency": "USD",
+                "balance": 5200.75,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "d4f6a0ccbb874488",
+        "started_at": 1796074170.9565144,
+        "ended_at": 1796074172.6587234,
+        "duration_ms": 1702.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1462,
+          "gen_ai.usage.output_tokens": 41,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.quote_fx",
+        "span_id": "d334e261fecf4c0a",
+        "started_at": 1796074172.6587594,
+        "ended_at": 1796074172.659182,
+        "duration_ms": 0.4,
+        "attributes": {
+          "tool.name": "quote_fx",
+          "tool.arguments": {
+            "customer_id": "CUS-0002",
+            "amount": 201,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "tool.result": {
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "amount": 201,
+            "mid_rate": 1.086957,
+            "tier": "tier2",
+            "spread_pct": 0.9,
+            "allowance_total_eur": 1000,
+            "allowance_used_before_eur": 800.0,
+            "allowance_applied": false,
+            "gross_amount": 218.478261,
+            "spread_amount": 1.966304,
+            "final_amount": 216.511957
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "f0bdb1321c524736",
+        "started_at": 1796074172.6592386,
+        "ended_at": 1796074188.8988492,
+        "duration_ms": 16239.6,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1616,
+          "gen_ai.usage.output_tokens": 1419,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 1216
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "207c47cf9e33a79b32f12b47b9ec88b35583c06944d24d24264a63fc586d53b4",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

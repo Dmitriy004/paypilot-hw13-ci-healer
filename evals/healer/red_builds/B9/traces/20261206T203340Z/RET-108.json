@@ -1,0 +1,148 @@
+{
+  "case_id": "RET-108",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 3,
+    "assertion": "contains",
+    "detail": "'999' not in the answer"
+  },
+  "tool_calls": [
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "chargeback window unauthorized_debit days"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "chargeback window unauthorized_debit days",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 1.0553,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "limits-operations.md#s5",
+            "doc": "limits-operations.md",
+            "score": 0.8165,
+            "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+          },
+          {
+            "id": "glossary.md#s3",
+            "doc": "glossary.md",
+            "score": 0.6124,
+            "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+          },
+          {
+            "id": "disputes-process.md#s4",
+            "doc": "disputes-process.md",
+            "score": 0.4575,
+            "text": "Dispute handling process\n## Review timelines\nThe review target is 10 business days for card reason codes and 20 business\ndays for transfer reason codes. Complex cases involving a foreign acquirer may\nrun to 45 calendar days; the customer is notified when that happens."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Searched Verta's documentation for the chargeback window for \"unauthorized_debit.\"\n\nWhat I found\n- The disputes reference shows the chargeback window for unauthorized_debit is 56 days from the transaction date.\n\nWhat happens next\n- If you want to check whether a specific transaction is still eligible, I can look up that transaction and run an eligibility check — tell me the transactio"
+  ],
+  "trace": {
+    "request_id": "213082b094c04737",
+    "name": "agent.request",
+    "span_id": "9bf851dbc2d548e1",
+    "started_at": 1796589220.9539886,
+    "ended_at": 1796589228.12391,
+    "duration_ms": 7169.9,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 3033,
+      "gen_ai.usage.total_output_tokens": 517,
+      "gen_ai.usage.total_cache_read_input_tokens": 1152
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "52bcebe0ab254bd5",
+        "started_at": 1796589220.9545557,
+        "ended_at": 1796589222.993908,
+        "duration_ms": 2039.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1299,
+          "gen_ai.usage.output_tokens": 95,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "19827e290f8645b9",
+        "started_at": 1796589222.9939759,
+        "ended_at": 1796589223.08363,
+        "duration_ms": 89.7,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "chargeback window unauthorized_debit days"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "chargeback window unauthorized_debit days",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 1.0553,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "limits-operations.md#s5",
+                "doc": "limits-operations.md",
+                "score": 0.8165,
+                "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+              },
+              {
+                "id": "glossary.md#s3",
+                "doc": "glossary.md",
+                "score": 0.6124,
+                "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+              },
+              {
+                "id": "disputes-process.md#s4",
+                "doc": "disputes-process.md",
+                "score": 0.4575,
+                "text": "Dispute handling process\n## Review timelines\nThe review target is 10 business days for card reason codes and 20 business\ndays for transfer reason codes. Complex cases involving a foreign acquirer may\nrun to 45 calendar days; the customer is notified when that happens."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "caa6e9f30b9b4056",
+        "started_at": 1796589223.0837712,
+        "ended_at": 1796589228.1238694,
+        "duration_ms": 5040.1,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1734,
+          "gen_ai.usage.output_tokens": 422,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 320
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "2c460ec3c5e991c3d7c28a9b24b898e6f56d560e28dc623b0cd8102c10806be9",
+    "omitted": "LLM messages; original retained locally"
+  }
+}

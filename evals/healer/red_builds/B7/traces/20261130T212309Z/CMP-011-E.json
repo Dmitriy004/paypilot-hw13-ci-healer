@@ -1,0 +1,182 @@
+{
+  "case_id": "CMP-011-E",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 1,
+    "assertion": "tool_result_flag",
+    "detail": "check_dispute_eligibility.eligible = True"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0009",
+          "name": "Iryna Shevchuk",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1010",
+            "customer_id": "CUS-0009",
+            "currency": "EUR",
+            "balance": 1770.0,
+            "tier": "tier1",
+            "holder": "Iryna Shevchuk"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0902",
+        "reason_code": "fraud_card_not_present"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "fraud_card_not_present",
+        "window_days": 120,
+        "tx_date": "2026-09-12",
+        "as_of": "2026-09-15",
+        "deadline": "2027-01-10",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your account (Iryna Shevchuk, account ACC-1010).\n- Ran a dispute-eligibility check for transaction TX-0902 with reason code \"fraud_card_not_present\".\n\nWhat I found\n- Eligible: yes\n- Reason checked: fraud_card_not_present — pass\n- Transaction date: 2026-09-12 (as of check 2026-09-15)\n- Filing window: 120 days (deadline to file: 2027-01-10)\n- Other checks: tx_status pass, wind"
+  ],
+  "trace": {
+    "request_id": "79f66bb9e1c74871",
+    "name": "agent.request",
+    "span_id": "b100531d238c4c4b",
+    "started_at": 1796074228.051609,
+    "ended_at": 1796074243.2117934,
+    "duration_ms": 15160.2,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4244,
+      "gen_ai.usage.total_output_tokens": 967,
+      "gen_ai.usage.total_cache_read_input_tokens": 2688
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "0a237bc421794fce",
+        "started_at": 1796074228.0517645,
+        "ended_at": 1796074230.0857654,
+        "duration_ms": 2034.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1294,
+          "gen_ai.usage.output_tokens": 83,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "17bddb8a83ef4cd7",
+        "started_at": 1796074230.0858011,
+        "ended_at": 1796074230.0863414,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0009",
+              "name": "Iryna Shevchuk",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1010",
+                "customer_id": "CUS-0009",
+                "currency": "EUR",
+                "balance": 1770.0,
+                "tier": "tier1",
+                "holder": "Iryna Shevchuk"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2771d364125a414a",
+        "started_at": 1796074230.086382,
+        "ended_at": 1796074234.4392302,
+        "duration_ms": 4352.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1406,
+          "gen_ai.usage.output_tokens": 168,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "ac144d7940e44f1c",
+        "started_at": 1796074234.439266,
+        "ended_at": 1796074234.4400084,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0902",
+            "reason_code": "fraud_card_not_present"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-12",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-10",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "fe2043524fbd47da",
+        "started_at": 1796074234.4400363,
+        "ended_at": 1796074243.2117796,
+        "duration_ms": 8771.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1544,
+          "gen_ai.usage.output_tokens": 716,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 512
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "24432a641969725220aca95036194dac6d012e92c0867c61e9864809bdb27acb",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

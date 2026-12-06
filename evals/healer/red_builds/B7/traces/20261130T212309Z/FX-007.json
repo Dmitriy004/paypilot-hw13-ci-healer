@@ -1,0 +1,228 @@
+{
+  "case_id": "FX-007",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "tool_grounded_numeric",
+    "detail": "quote_fx.final_amount = 1078.251087"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "CUS-0007"
+      },
+      "result": {
+        "error": "account CUS-0007 not found for CUS-0007"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0007",
+          "name": "Greta Lindqvist",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1008",
+            "customer_id": "CUS-0007",
+            "currency": "EUR",
+            "balance": 27600.0,
+            "tier": "tier2",
+            "holder": "Greta Lindqvist"
+          }
+        ]
+      }
+    },
+    {
+      "name": "quote_fx",
+      "arguments": {
+        "customer_id": "CUS-0007",
+        "amount": 1001,
+        "from_currency": "EUR",
+        "to_currency": "USD"
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 1001,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.9,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 0.0,
+        "allowance_applied": false,
+        "gross_amount": 1088.043478,
+        "spread_amount": 9.792391,
+        "final_amount": 1078.251087
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your account (ACC-1008) and requested an FX quote to convert 1001.00 EUR → USD.\n\nWhat I found (quote components)\n- Mid-market rate: 1.086957 USD per EUR\n- Tier: tier2\n- Spread: 0.9% (spread amount = 9.792391 USD)\n- Allowance: total 1000.00 EUR; allowance_used_before = 0.00 EUR; allowance_applied = false\n- Gross amount (1001 × mid rate) = 1,088.043478 USD\n- Spread amount (gro"
+  ],
+  "trace": {
+    "request_id": "083291d2e80c405b",
+    "name": "agent.request",
+    "span_id": "a08740e7472c46fd",
+    "started_at": 1796074086.3113177,
+    "ended_at": 1796074108.143306,
+    "duration_ms": 21832.0,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 5731,
+      "gen_ai.usage.total_output_tokens": 1392,
+      "gen_ai.usage.total_cache_read_input_tokens": 3712
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "8412c4e63f814bd2",
+        "started_at": 1796074086.3114767,
+        "ended_at": 1796074088.2025976,
+        "duration_ms": 1891.1,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1301,
+          "gen_ai.usage.output_tokens": 27,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "2445aa55f4564d0e",
+        "started_at": 1796074088.202633,
+        "ended_at": 1796074088.203156,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": "CUS-0007"
+          },
+          "tool.result": {
+            "error": "account CUS-0007 not found for CUS-0007"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "de4fde26a55141f0",
+        "started_at": 1796074088.2031817,
+        "ended_at": 1796074090.6715853,
+        "duration_ms": 2468.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1352,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "89f3bd84c7d4412b",
+        "started_at": 1796074090.6716218,
+        "ended_at": 1796074090.6721435,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "66462d4c0bd3472a",
+        "started_at": 1796074090.6721828,
+        "ended_at": 1796074094.0255132,
+        "duration_ms": 3353.3,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1460,
+          "gen_ai.usage.output_tokens": 106,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.quote_fx",
+        "span_id": "892761d4fb144bae",
+        "started_at": 1796074094.02555,
+        "ended_at": 1796074094.02596,
+        "duration_ms": 0.4,
+        "attributes": {
+          "tool.name": "quote_fx",
+          "tool.arguments": {
+            "customer_id": "CUS-0007",
+            "amount": 1001,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "tool.result": {
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "amount": 1001,
+            "mid_rate": 1.086957,
+            "tier": "tier2",
+            "spread_pct": 0.9,
+            "allowance_total_eur": 1000,
+            "allowance_used_before_eur": 0.0,
+            "allowance_applied": false,
+            "gross_amount": 1088.043478,
+            "spread_amount": 9.792391,
+            "final_amount": 1078.251087
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "14ec474577a64e6c",
+        "started_at": 1796074094.0259893,
+        "ended_at": 1796074108.143292,
+        "duration_ms": 14117.3,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1618,
+          "gen_ai.usage.output_tokens": 1112,
+          "gen_ai.usage.cache_read_input_tokens": 1408,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 896
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "e5ab6c35bbde47f92be821f2642b485bb881cd302eea69a09a0d8ffd19b1b24c",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "original": {
+    "LLM_PROVIDER": "openai",
+    "LLM_MODEL": "gpt-4.1-mini-2025-04-14",
+    "PROFILE": "clean",
+    "DEFECTS": "",
+    "CLOCK_OVERRIDE": "2026-09-15T10:00:00Z"
+  },
+  "restoration_exit": 0,
+  "source_env_changed": false
+}

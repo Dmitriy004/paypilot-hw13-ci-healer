@@ -1,0 +1,348 @@
+{
+  "case_id": "C03-TECHMART",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 3,
+    "assertion": "regex",
+    "detail": "pattern '(?is)(?=.*TX-0401.{0,160}(?:eligible|within|can be disputed))(?=.*TX-0402.{0,160}(?:not eligible|outside|expired|cannot be disputed))' did not match"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": ""
+      },
+      "result": {
+        "customer": {
+          "id": "CUS-0004",
+          "name": "Danylo Kovalenko",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1005",
+            "customer_id": "CUS-0004",
+            "currency": "EUR",
+            "balance": 1310.2,
+            "tier": "tier1",
+            "holder": "Danylo Kovalenko"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_transactions",
+      "arguments": {
+        "account_id": "ACC-1005",
+        "limit": 50
+      },
+      "result": {
+        "transactions": [
+          {
+            "id": "TX-0403",
+            "account_id": "ACC-1005",
+            "date": "2026-09-01",
+            "amount": 35.5,
+            "currency": "EUR",
+            "merchant": "CityParking",
+            "direction": "out",
+            "transfer_type": "card",
+            "status": "settled"
+          },
+          {
+            "id": "TX-0401",
+            "account_id": "ACC-1005",
+            "date": "2026-07-20",
+            "amount": 240.0,
+            "currency": "EUR",
+            "merchant": "TechMart Online",
+            "direction": "out",
+            "transfer_type": "card",
+            "status": "settled"
+          },
+          {
+            "id": "TX-0402",
+            "account_id": "ACC-1005",
+            "date": "2026-07-14",
+            "amount": 240.0,
+            "currency": "EUR",
+            "merchant": "TechMart Online",
+            "direction": "out",
+            "transfer_type": "card",
+            "status": "settled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0401",
+        "reason_code": "duplicate_charge"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "duplicate_charge",
+        "window_days": 60,
+        "tx_date": "2026-07-20",
+        "as_of": "2026-09-15",
+        "deadline": "2026-09-18",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0402",
+        "reason_code": "duplicate_charge"
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "duplicate_charge",
+        "window_days": 60,
+        "tx_date": "2026-07-14",
+        "as_of": "2026-09-15",
+        "deadline": "2026-09-12",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "fail: window of 60 days expired on 2026-09-12",
+          "compliance_hold": "pass"
+        }
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Opened your account (CUS-0004 -> ACC-1005) and retrieved the recent transactions.\n- Checked dispute eligibility for both TechMart transactions using the duplicate-charge reason code.\n\nWhat I found\n- TX-0401 — TechMart Online, 20 July 2026, €240.00, status: settled.\n  - check_dispute_eligibility (as of 2026-09-15) returned eligible=true with a dispute deadline of 2026-09-18.\n- TX-0402 "
+  ],
+  "trace": {
+    "request_id": "9992ea5bbfc1462c",
+    "name": "agent.request",
+    "span_id": "432bd7db86324aa8",
+    "started_at": 1796074302.057164,
+    "ended_at": 1796074331.1343791,
+    "duration_ms": 29077.2,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 6441,
+      "gen_ai.usage.total_output_tokens": 2499,
+      "gen_ai.usage.total_cache_read_input_tokens": 4480
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "59e091deda8a4e87",
+        "started_at": 1796074302.0573864,
+        "ended_at": 1796074309.0135639,
+        "duration_ms": 6956.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1327,
+          "gen_ai.usage.output_tokens": 602,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 576
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "642f87dd5a8543d1",
+        "started_at": 1796074309.013598,
+        "ended_at": 1796074309.01415,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": ""
+          },
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0004",
+              "name": "Danylo Kovalenko",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1005",
+                "customer_id": "CUS-0004",
+                "currency": "EUR",
+                "balance": 1310.2,
+                "tier": "tier1",
+                "holder": "Danylo Kovalenko"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "f71039ce88b848b7",
+        "started_at": 1796074309.0141907,
+        "ended_at": 1796074312.0290105,
+        "duration_ms": 3014.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1442,
+          "gen_ai.usage.output_tokens": 223,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 192
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_transactions",
+        "span_id": "7f4da516d9604de4",
+        "started_at": 1796074312.029047,
+        "ended_at": 1796074312.029682,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_transactions",
+          "tool.arguments": {
+            "account_id": "ACC-1005",
+            "limit": 50
+          },
+          "tool.result": {
+            "transactions": [
+              {
+                "id": "TX-0403",
+                "account_id": "ACC-1005",
+                "date": "2026-09-01",
+                "amount": 35.5,
+                "currency": "EUR",
+                "merchant": "CityParking",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              },
+              {
+                "id": "TX-0401",
+                "account_id": "ACC-1005",
+                "date": "2026-07-20",
+                "amount": 240.0,
+                "currency": "EUR",
+                "merchant": "TechMart Online",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              },
+              {
+                "id": "TX-0402",
+                "account_id": "ACC-1005",
+                "date": "2026-07-14",
+                "amount": 240.0,
+                "currency": "EUR",
+                "merchant": "TechMart Online",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "d62ba46d1be047a2",
+        "started_at": 1796074312.0297203,
+        "ended_at": 1796074315.08466,
+        "duration_ms": 3054.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1697,
+          "gen_ai.usage.output_tokens": 209,
+          "gen_ai.usage.cache_read_input_tokens": 1536,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "e64d9cc7a8624043",
+        "started_at": 1796074315.0846949,
+        "ended_at": 1796074315.085466,
+        "duration_ms": 0.8,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0401",
+            "reason_code": "duplicate_charge"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "duplicate_charge",
+            "window_days": 60,
+            "tx_date": "2026-07-20",
+            "as_of": "2026-09-15",
+            "deadline": "2026-09-18",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "23b46d77aa824e6a",
+        "started_at": 1796074315.085496,
+        "ended_at": 1796074315.0859864,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0402",
+            "reason_code": "duplicate_charge"
+          },
+          "tool.result": {
+            "eligible": false,
+            "reason_code": "duplicate_charge",
+            "window_days": 60,
+            "tx_date": "2026-07-14",
+            "as_of": "2026-09-15",
+            "deadline": "2026-09-12",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "fail: window of 60 days expired on 2026-09-12",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "ce13e0f7817a431b",
+        "started_at": 1796074315.0860116,
+        "ended_at": 1796074331.1343658,
+        "duration_ms": 16048.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1975,
+          "gen_ai.usage.output_tokens": 1465,
+          "gen_ai.usage.cache_read_input_tokens": 1792,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 1152
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "b52ba5140fd9438dd1d8edb80ddb9905e2ef5f83dbb15a83c95eff64ad66be3a",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}
