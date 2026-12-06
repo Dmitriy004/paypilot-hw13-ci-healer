@@ -30,7 +30,7 @@ jobs:
       L14_APPLY_SYSTEM_FIX: "0"
       GATE: daily
       PROFILE: clean
-      DEFECTS: ""
+      DEFECTS: "D19"
     steps:
       - uses: actions/checkout@v4
         with:
