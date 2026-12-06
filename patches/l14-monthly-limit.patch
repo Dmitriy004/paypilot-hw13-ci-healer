@@ -1,0 +1,7 @@
+--- a/app/agent/tools.py
++++ b/app/agent/tools.py
+@@ -71,4 +71,2 @@
+     st = limits_engine.status(cust["tier"], clock.today(), outgoing).as_dict()
+-    if defects.is_on("D22"):
+-        st["monthly_remaining_eur"] = st["daily_remaining_eur"]
+     return st

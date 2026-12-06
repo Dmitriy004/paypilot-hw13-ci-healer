@@ -1,0 +1,22 @@
+{
+  "build_id": "B4",
+  "case_id": "LIM-003",
+  "source_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "red": {
+    "exit": 1,
+    "passed": 1,
+    "failed": 1,
+    "actual_monthly": 95086,
+    "expected_monthly": 964666
+  },
+  "green": {
+    "exit": 0,
+    "passed": 2,
+    "failed": 0
+  },
+  "legitimate_control": "clean daily_remaining=95086 and monthly_remaining=964666",
+  "patch": "patches/l14-monthly-limit.patch",
+  "adaptation_not_raw_diff": true,
+  "model_calls": 0,
+  "old_stand_modified": false
+}
