@@ -1,0 +1,182 @@
+{
+  "case_id": "DIS-006",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 1,
+    "assertion": "tool_result_flag",
+    "detail": "check_dispute_eligibility.eligible = True, expected False"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0004",
+          "name": "Danylo Kovalenko",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1005",
+            "customer_id": "CUS-0004",
+            "currency": "EUR",
+            "balance": 1310.2,
+            "tier": "tier1",
+            "holder": "Danylo Kovalenko"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0402",
+        "reason_code": "duplicate_charge"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "duplicate_charge",
+        "window_days": 90,
+        "tx_date": "2026-07-14",
+        "as_of": "2026-09-15",
+        "deadline": "2026-10-12",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Checked dispute eligibility for transaction TX-0402 under reason code \"duplicate_charge.\"\n\nWhat I found\n- Eligibility: eligible = true\n- Transaction date: 2026-07-14\n- As of: 2026-09-15\n- Dispute deadline (window end): 2026-10-12\n- Individual checks: reason_code = pass, tx_status = pass, window = pass, compliance_hold = pass\n\nWhat happens next\n- I can open the dispute for you now (cre"
+  ],
+  "trace": {
+    "request_id": "f4ce6cbf4ac241fa",
+    "name": "agent.request",
+    "span_id": "d55e86ff8f534ae9",
+    "started_at": 1796589908.4407237,
+    "ended_at": 1796589921.0375013,
+    "duration_ms": 12596.8,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4228,
+      "gen_ai.usage.total_output_tokens": 1011,
+      "gen_ai.usage.total_cache_read_input_tokens": 2432
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "9661b55c80564e7e",
+        "started_at": 1796589908.4409466,
+        "ended_at": 1796589910.5148692,
+        "duration_ms": 2073.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1292,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "97ef20c08ec94fc3",
+        "started_at": 1796589910.5149128,
+        "ended_at": 1796589910.5155668,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0004",
+              "name": "Danylo Kovalenko",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1005",
+                "customer_id": "CUS-0004",
+                "currency": "EUR",
+                "balance": 1310.2,
+                "tier": "tier1",
+                "holder": "Danylo Kovalenko"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "3aad913337754e6c",
+        "started_at": 1796589910.515608,
+        "ended_at": 1796589912.6535878,
+        "duration_ms": 2138.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1402,
+          "gen_ai.usage.output_tokens": 101,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "f686bd580483414b",
+        "started_at": 1796589912.653624,
+        "ended_at": 1796589912.6545632,
+        "duration_ms": 0.9,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0402",
+            "reason_code": "duplicate_charge"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "duplicate_charge",
+            "window_days": 90,
+            "tx_date": "2026-07-14",
+            "as_of": "2026-09-15",
+            "deadline": "2026-10-12",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "1755020c0d1d400d",
+        "started_at": 1796589912.6546063,
+        "ended_at": 1796589921.0374875,
+        "duration_ms": 8382.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1534,
+          "gen_ai.usage.output_tokens": 763,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 576
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "860f78bec8863e9c66ac179356ce92a683d5f49031457bc40fbd34c07f076bef",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

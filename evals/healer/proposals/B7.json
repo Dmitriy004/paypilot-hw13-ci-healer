@@ -1,0 +1,18 @@
+{
+  "build_id": "B7",
+  "case_id": "C03-TECHMART",
+  "label": "flaky",
+  "correct_action": "move_layer",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "evals/l03/daily/C03-TECHMART.json",
+    "change": "Mark the test as flaky or add retry logic to handle intermittent regex match failures.",
+    "diff_preview": "--- a/evals/l03/daily/C03-TECHMART.json\n+++ b/evals/l03/daily/C03-TECHMART.json\n@@ ... @@\n-  \"status\": \"fail\",\n+  \"status\": \"flaky\",\n+  \"retry\": 3\n",
+    "needs_human": true,
+    "risk": "Misclassifying a genuine failure as flaky could mask real issues.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

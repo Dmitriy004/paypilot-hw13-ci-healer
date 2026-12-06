@@ -63,3 +63,18 @@ def test_projection_retains_complete_public_final_answer_beyond_excerpt(tmp_path
 def test_full_answer_guard_rejects_out_of_scope_content(case_id, text, tool_calls):
     payload = {"case_id": case_id, "trace": {"name": "llm.call", "attributes": {"gen_ai.completion": json.dumps({"role": "assistant", "content": text, "tool_calls": tool_calls})}, "children": []}}
     assert _module().approved_c03_answer(payload) is None
+
+
+@pytest.mark.parametrize("location", ["aggregate_answer", "trace_answer", "tool_result"])
+def test_public_projection_fails_closed_before_writing_secret_excerpt(tmp_path, location):
+    source=tmp_path/'reports';source.mkdir()
+    secret='sk-proj-'+'SYNTHETIC_SENTINEL_1234567890'
+    aggregate={"cases":[{"id":"C03-TECHMART","answer":secret if location=='aggregate_answer' else 'public'}]}
+    (source/'run-a.json').write_text(json.dumps(aggregate),encoding='utf-8')
+    trace=source/'traces/stamp/C03.json';trace.parent.mkdir(parents=True)
+    payload={"case_id":"C03-TECHMART","answers":[secret if location=='trace_answer' else 'public'],"tool_calls":[{"result":{"text":secret if location=='tool_result' else 'public'}}],"trace":{"attributes":{"gen_ai.prompt":"PRIVATE_SENTINEL"},"children":[]}}
+    trace.write_text(json.dumps(payload),encoding='utf-8')
+    destination=tmp_path/'public'
+    with pytest.raises(ValueError,match='credential'):
+        _module().project(source,destination)
+    assert not destination.exists()

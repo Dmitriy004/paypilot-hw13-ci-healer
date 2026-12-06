@@ -1,3 +1,5 @@
+> Історичний документ L13 з вихідного репозиторію HW12. Його твердження про захищений main стосуються HW12, не нового HW13. Фактичні межі HW13 — у [Self-Healing Policy](self-healing-policy.md); тут branch protection не ввімкнено.
+
 # Gate Policy · PayPilot · v1
 
 **Мандат:** Ship it · **Автор:** Дмитро Сугак

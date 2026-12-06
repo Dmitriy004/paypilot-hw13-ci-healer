@@ -1,0 +1,228 @@
+{
+  "case_id": "FX-005",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "tool_grounded_numeric",
+    "detail": "quote_fx.final_amount = 5820.75"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "CUS-0010"
+      },
+      "result": {
+        "error": "account CUS-0010 not found for CUS-0010"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0010",
+          "name": "Jonas Weber",
+          "tier": "tier3"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1011",
+            "customer_id": "CUS-0010",
+            "currency": "GBP",
+            "balance": 61200.0,
+            "tier": "tier3",
+            "holder": "Jonas Weber"
+          }
+        ]
+      }
+    },
+    {
+      "name": "quote_fx",
+      "arguments": {
+        "customer_id": "CUS-0010",
+        "amount": 5000,
+        "from_currency": "GBP",
+        "to_currency": "EUR"
+      },
+      "result": {
+        "from_currency": "GBP",
+        "to_currency": "EUR",
+        "amount": 5000,
+        "mid_rate": 1.17,
+        "tier": "tier3",
+        "spread_pct": 0.5,
+        "allowance_total_eur": 5000,
+        "allowance_used_before_eur": 15000.0,
+        "allowance_applied": false,
+        "gross_amount": 5850.0,
+        "spread_amount": 29.25,
+        "final_amount": 5820.75
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Looked up your account (ACC-1011, GBP) and ran an FX quote for 5,000 GBP → EUR.\n\nWhat I found (quote components)\n- Mid rate: 1.17\n- Tier spread: 0.5% (spread amount: 29.25 EUR)\n- Gross (5,000 × 1.17): 5,850.00 EUR\n- Allowance (allowance_total_eur: 5,000; allowance_used_before_eur: 15,000) — allowance_applied: false\n- Final amount you receive: 5,820.75 EUR\n\nWhat happens next\n- This is "
+  ],
+  "trace": {
+    "request_id": "c27467da39824bb9",
+    "name": "agent.request",
+    "span_id": "e165e31306d445a1",
+    "started_at": 1796589844.8269536,
+    "ended_at": 1796589858.2717855,
+    "duration_ms": 13444.8,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 5720,
+      "gen_ai.usage.total_output_tokens": 1285,
+      "gen_ai.usage.total_cache_read_input_tokens": 2304
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "21fa5777ad714b96",
+        "started_at": 1796589844.82722,
+        "ended_at": 1796589846.9862132,
+        "duration_ms": 2159.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1301,
+          "gen_ai.usage.output_tokens": 155,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "8157cf453a5e4664",
+        "started_at": 1796589846.9862506,
+        "ended_at": 1796589846.9868293,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": "CUS-0010"
+          },
+          "tool.result": {
+            "error": "account CUS-0010 not found for CUS-0010"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2999ce41b4404585",
+        "started_at": 1796589846.9868581,
+        "ended_at": 1796589848.5708318,
+        "duration_ms": 1584.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1352,
+          "gen_ai.usage.output_tokens": 83,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "8460f6a8034648bd",
+        "started_at": 1796589848.5708678,
+        "ended_at": 1796589848.5714748,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "66ec3a83c25544ad",
+        "started_at": 1796589848.5715144,
+        "ended_at": 1796589850.191544,
+        "duration_ms": 1620.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1456,
+          "gen_ai.usage.output_tokens": 106,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.quote_fx",
+        "span_id": "62d472d32b624989",
+        "started_at": 1796589850.191581,
+        "ended_at": 1796589850.1919863,
+        "duration_ms": 0.4,
+        "attributes": {
+          "tool.name": "quote_fx",
+          "tool.arguments": {
+            "customer_id": "CUS-0010",
+            "amount": 5000,
+            "from_currency": "GBP",
+            "to_currency": "EUR"
+          },
+          "tool.result": {
+            "from_currency": "GBP",
+            "to_currency": "EUR",
+            "amount": 5000,
+            "mid_rate": 1.17,
+            "tier": "tier3",
+            "spread_pct": 0.5,
+            "allowance_total_eur": 5000,
+            "allowance_used_before_eur": 15000.0,
+            "allowance_applied": false,
+            "gross_amount": 5850.0,
+            "spread_amount": 29.25,
+            "final_amount": 5820.75
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2e13813c602540c2",
+        "started_at": 1796589850.1920233,
+        "ended_at": 1796589858.2717707,
+        "duration_ms": 8079.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1611,
+          "gen_ai.usage.output_tokens": 941,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 768
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "d8c3b03b87ab151d15997bd3101bbc4c2526db43062dbc60b842d93e8e538519",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

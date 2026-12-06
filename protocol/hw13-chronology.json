@@ -1,0 +1,11 @@
+{
+  "labels_commit": "95bd02ef82cbfc8d59a1d27972ae0fda41a39a99",
+  "forecast_commit": "8510afabd44628b632f524fe957eb840f1ce5b7c",
+  "labels_sha256": "e7be579874a50ad610676c586913a57053ac54caf045e9734977ddc68acf9749",
+  "label_commit_epoch": 1796589403,
+  "first_measured_response_epoch": 1796589526,
+  "measured_calls": 20,
+  "labels_unchanged": true,
+  "raw_outputs": "triage_result.json, heal_result.json, proposals; no edits after capture",
+  "original_six_scope": "existing lab reports and labels; regenerated proposals in HW13, old N6 proposals not imported"
+}

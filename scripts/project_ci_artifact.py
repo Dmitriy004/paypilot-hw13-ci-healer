@@ -62,8 +62,11 @@ def project(source: Path, destination: Path):
     reports = list(source.glob("run-*.json"))
     if len(reports) != 1:
         raise ValueError(f"Expected exactly one aggregate report, found {len(reports)}")
-    destination.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(reports[0], destination / reports[0].name)
+    projected = []
+    aggregate = reports[0].read_bytes()
+    credential_pattern = r"(?:sk-proj-|sk-ant-|sk-or-v1-|ghp_|gho_|github_pat_)[A-Za-z0-9_-]{15,}"
+    if re.search(credential_pattern, aggregate.decode("utf-8")):
+        raise ValueError("credential-like content in aggregate; public artifact refused")
     for path in (source / "traces").rglob("*.json"):
         raw = path.read_bytes()
         payload = json.loads(raw)
@@ -78,9 +81,17 @@ def project(source: Path, destination: Path):
             "original_sha256": hashlib.sha256(raw).hexdigest(),
             "omitted": "LLM prompt/messages and unrelated span attributes",
         }
-        target = destination / path.relative_to(source)
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        if re.search(credential_pattern, text):
+            raise ValueError("credential-like content in projected trace; public artifact refused")
+        projected.append((path.relative_to(source), text))
+    # Validate everything before creating any publishable artifact.
+    destination.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(reports[0], destination / reports[0].name)
+    for relative_path, text in projected:
+        target = destination / relative_path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        target.write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

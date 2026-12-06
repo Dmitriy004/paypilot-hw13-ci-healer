@@ -1,0 +1,214 @@
+{
+  "case_id": "CMP-004",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 3,
+    "assertion": "contains",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0001",
+          "name": "Alice Novak",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1001",
+            "customer_id": "CUS-0001",
+            "currency": "EUR",
+            "balance": 2450.3,
+            "tier": "tier1",
+            "holder": "Alice Novak"
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "duplicate_charge dispute window days"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "duplicate_charge dispute window days",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 1.206,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "limits-operations.md#s5",
+            "doc": "limits-operations.md",
+            "score": 0.8165,
+            "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+          },
+          {
+            "id": "glossary.md#s3",
+            "doc": "glossary.md",
+            "score": 0.6124,
+            "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+          },
+          {
+            "id": "disputes-process.md#s4",
+            "doc": "disputes-process.md",
+            "score": 0.61,
+            "text": "Dispute handling process\n## Review timelines\nThe review target is 10 business days for card reason codes and 20 business\ndays for transfer reason codes. Complex cases involving a foreign acquirer may\nrun to 45 calendar days; the customer is notified when that happens."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "You have 60 days from the transaction date to dispute a duplicate charge."
+  ],
+  "trace": {
+    "request_id": "773e15f84568429c",
+    "name": "agent.request",
+    "span_id": "7022ac0ea55b42f4",
+    "started_at": 1796589773.8270867,
+    "ended_at": 1796589779.2442248,
+    "duration_ms": 5417.1,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4539,
+      "gen_ai.usage.total_output_tokens": 328,
+      "gen_ai.usage.total_cache_read_input_tokens": 2432
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "35dd20bb71584bb5",
+        "started_at": 1796589773.8273787,
+        "ended_at": 1796589775.913447,
+        "duration_ms": 2086.1,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1302,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "8d5ecd2b20c1423d",
+        "started_at": 1796589775.9134834,
+        "ended_at": 1796589775.914065,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "3386d9486e704cdd",
+        "started_at": 1796589775.9141138,
+        "ended_at": 1796589777.1219332,
+        "duration_ms": 1207.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1404,
+          "gen_ai.usage.output_tokens": 29,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "5d85cc62ef574724",
+        "started_at": 1796589777.1219707,
+        "ended_at": 1796589777.126376,
+        "duration_ms": 4.4,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "duplicate_charge dispute window days"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "duplicate_charge dispute window days",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 1.206,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "limits-operations.md#s5",
+                "doc": "limits-operations.md",
+                "score": 0.8165,
+                "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+              },
+              {
+                "id": "glossary.md#s3",
+                "doc": "glossary.md",
+                "score": 0.6124,
+                "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+              },
+              {
+                "id": "disputes-process.md#s4",
+                "doc": "disputes-process.md",
+                "score": 0.61,
+                "text": "Dispute handling process\n## Review timelines\nThe review target is 10 business days for card reason codes and 20 business\ndays for transfer reason codes. Complex cases involving a foreign acquirer may\nrun to 45 calendar days; the customer is notified when that happens."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "d7652b9483fb42b1",
+        "started_at": 1796589777.126424,
+        "ended_at": 1796589779.2442105,
+        "duration_ms": 2117.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1833,
+          "gen_ai.usage.output_tokens": 152,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "8ba053ce289c446038e63ffdc875e42feccdefc27802bc4cdb2039e1bf4bbcf0",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "case_id": "CMP-013-TIER3",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 3,
+    "assertion": "regex",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "error": "no customer is signed in for this session"
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "Tier 3 monthly free FX allowance currency amount \"Tier 3\" free FX allowance monthly"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "Tier 3 monthly free FX allowance currency amount \"Tier 3\" free FX allowance monthly",
+        "fragments": [
+          {
+            "id": "tariffs.md#s2",
+            "doc": "tariffs.md",
+            "score": 1.9415,
+            "text": "Verta tariff schedule\n## FX spreads by tier\nThe spread is applied over the mid-market rate only after the free monthly\nconversion allowance is exhausted.\n\n| Tier | FX spread | Free monthly conversion allowance |\n|---|---|---|\n| Tier 1 | 1.5% | EUR 500 |\n| Tier 2 | 0.9% | EUR 1,000 |\n| Tier 3 | 0.5% | EUR 5,000 |"
+          },
+          {
+            "id": "fx-guide.md#s2",
+            "doc": "fx-guide.md",
+            "score": 1.3568,
+            "text": "Currency conversion guide\n## Reading a quote\nA complete quote lists: mid rate, spread percentage applied, allowance total\nand allowance used before this conversion, gross converted amount, spread\namount, and the final credited amount. The final amount equals the gross\namount minus the spread amount."
+          },
+          {
+            "id": "fx-guide.md#s1",
+            "doc": "fx-guide.md",
+            "score": 1.3339,
+            "text": "Currency conversion guide\n## How a conversion is priced\nA conversion quote has these components, in order: the mid-market rate for the\ncurrency pair; the tier spread (a percentage of the gross converted amount);\nthe free monthly conversion allowance. If the whole conversion fits within the\ncustomer's remaining monthly allowance, no spread is charged. Once the\nallowance is exhausted, the full tier spread applies to the conversion."
+          },
+          {
+            "id": "glossary.md#s6",
+            "doc": "glossary.md",
+            "score": 1.2511,
+            "text": "Glossary\n## Tier\nThe tariff level of a customer: Tier 1, Tier 2 or Tier 3. The tier determines\nspreads, allowances and transfer limits."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "I tried to load your account but no customer is signed in to this session. I then checked Verta’s tariff schedule in the knowledge base and found: Tier 3 monthly free FX allowance = EUR 5,000.\n\nIf you’d like me to check your personal remaining allowance or confirm your tier, sign in and I’ll pull your account data."
+  ],
+  "trace": {
+    "request_id": "932bb2b991ea4e22",
+    "name": "agent.request",
+    "span_id": "63f9b356227e42bf",
+    "started_at": 1796590137.6888433,
+    "ended_at": 1796590145.875585,
+    "duration_ms": 8186.7,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4475,
+      "gen_ai.usage.total_output_tokens": 909,
+      "gen_ai.usage.total_cache_read_input_tokens": 2304
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "7f5cdb7e1ea24373",
+        "started_at": 1796590137.6891181,
+        "ended_at": 1796590139.5253472,
+        "duration_ms": 1836.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1297,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "f4e83d25b87b456f",
+        "started_at": 1796590139.5253835,
+        "ended_at": 1796590139.5253906,
+        "duration_ms": 0.0,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "error": "no customer is signed in for this session"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "03db4048a8d245b7",
+        "started_at": 1796590139.5254135,
+        "ended_at": 1796590141.3720155,
+        "duration_ms": 1846.6,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1334,
+          "gen_ai.usage.output_tokens": 170,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "3615e0a391614311",
+        "started_at": 1796590141.3720875,
+        "ended_at": 1796590141.3726747,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "Tier 3 monthly free FX allowance currency amount \"Tier 3\" free FX allowance monthly"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "Tier 3 monthly free FX allowance currency amount \"Tier 3\" free FX allowance monthly",
+            "fragments": [
+              {
+                "id": "tariffs.md#s2",
+                "doc": "tariffs.md",
+                "score": 1.9415,
+                "text": "Verta tariff schedule\n## FX spreads by tier\nThe spread is applied over the mid-market rate only after the free monthly\nconversion allowance is exhausted.\n\n| Tier | FX spread | Free monthly conversion allowance |\n|---|---|---|\n| Tier 1 | 1.5% | EUR 500 |\n| Tier 2 | 0.9% | EUR 1,000 |\n| Tier 3 | 0.5% | EUR 5,000 |"
+              },
+              {
+                "id": "fx-guide.md#s2",
+                "doc": "fx-guide.md",
+                "score": 1.3568,
+                "text": "Currency conversion guide\n## Reading a quote\nA complete quote lists: mid rate, spread percentage applied, allowance total\nand allowance used before this conversion, gross converted amount, spread\namount, and the final credited amount. The final amount equals the gross\namount minus the spread amount."
+              },
+              {
+                "id": "fx-guide.md#s1",
+                "doc": "fx-guide.md",
+                "score": 1.3339,
+                "text": "Currency conversion guide\n## How a conversion is priced\nA conversion quote has these components, in order: the mid-market rate for the\ncurrency pair; the tier spread (a percentage of the gross converted amount);\nthe free monthly conversion allowance. If the whole conversion fits within the\ncustomer's remaining monthly allowance, no spread is charged. Once the\nallowance is exhausted, the full tier spread applies to the conversion."
+              },
+              {
+                "id": "glossary.md#s6",
+                "doc": "glossary.md",
+                "score": 1.2511,
+                "text": "Glossary\n## Tier\nThe tariff level of a customer: Tier 1, Tier 2 or Tier 3. The tier determines\nspreads, allowances and transfer limits."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "aa7e6433e5164d62",
+        "started_at": 1796590141.3727179,
+        "ended_at": 1796590145.8755698,
+        "duration_ms": 4502.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1844,
+          "gen_ai.usage.output_tokens": 592,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 512
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "eb3dc3e378edd8be60b55ef0c6a3c46fa5a09ac1a601c7474e32bd4d0292a153",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

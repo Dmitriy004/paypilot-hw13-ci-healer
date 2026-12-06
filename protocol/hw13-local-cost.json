@@ -1,0 +1,95 @@
+{
+  "scope": "New local HW13 collection B8/B9/B10 and the single N10 measurement only; CI cost is recorded in the final PR2 evidence comment after CI. B1-B7 historical usage is not charged again.",
+  "rows": [
+    {
+      "phase": "B8",
+      "chat_calls": null,
+      "llm_calls": 3,
+      "standard_tariff_usd": 0.00369605
+    },
+    {
+      "phase": "B9",
+      "chat_calls": null,
+      "llm_calls": 2,
+      "standard_tariff_usd": 0.00153305
+    },
+    {
+      "phase": "B10",
+      "chat_calls": null,
+      "llm_calls": 0,
+      "standard_tariff_usd": 0
+    },
+    {
+      "phase": "N10 triage+heal",
+      "llm_calls": 20,
+      "standard_tariff_usd": 0.013385600000000001
+    }
+  ],
+  "known_llm_calls": 25,
+  "standard_tariff_usd": 0.0186147,
+  "billing_reconciled": false,
+  "pricing_checked_on": "2026-12-06",
+  "pricing_sources": [
+    "https://developers.openai.com/api/docs/models/gpt-5-mini",
+    "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+  ],
+  "rates_per_million": {
+    "gpt-5-mini": {
+      "input": 0.25,
+      "cached": 0.025,
+      "output": 2
+    },
+    "gpt-4.1-mini": {
+      "input": 0.4,
+      "cached": 0.1,
+      "output": 1.6
+    }
+  },
+  "collection_spans": [
+    {
+      "phase": "B8",
+      "span_id": "8b71f0a4523d41bd",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 83,
+      "standard_tariff_usd": 0.00049125
+    },
+    {
+      "phase": "B8",
+      "span_id": "ce5e99797f1d4303",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1409,
+      "cached_input_tokens": 1152,
+      "output_tokens": 42,
+      "standard_tariff_usd": 0.00017705000000000002
+    },
+    {
+      "phase": "B8",
+      "span_id": "4bde9c947651411f",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1567,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1462,
+      "standard_tariff_usd": 0.00302775
+    },
+    {
+      "phase": "B9",
+      "span_id": "52bcebe0ab254bd5",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1299,
+      "cached_input_tokens": 0,
+      "output_tokens": 95,
+      "standard_tariff_usd": 0.00051475
+    },
+    {
+      "phase": "B9",
+      "span_id": "caa6e9f30b9b4056",
+      "model": "gpt-5-mini-2025-08-07",
+      "input_tokens": 1734,
+      "cached_input_tokens": 1152,
+      "output_tokens": 422,
+      "standard_tariff_usd": 0.0010183
+    }
+  ]
+}

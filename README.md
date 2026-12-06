@@ -1,51 +1,33 @@
-# ДЗ12 / L13 — CI Quality Gate
+# PayPilot · ДЗ13 / L14
 
-Дмитро Сугак · PayPilot / Verta · мандат **Ship it**.
+Автор: Дмитро Сугак. Досліджую межі CI-агента на власних десяти червоних білдах.
 
-[Доказ гейта](docs/gate-evidence.md) · [Gate Policy](docs/gate-policy.md) · [workflow](.github/workflows/eval-gate.yml) · [прогноз](protocol/forecast.md) · [походження набору](protocol/dataset-provenance.json).
+- [Звіт за шаблоном](evals/healer/heal_report.md): triage **10/10 [72%;100%]**, вузький FHR **0/10 [0%;28%]**, автономний FHR **3/8 [14%;69%]**.
+- [Self-Healing Policy v1](docs/self-healing-policy.md): автономно Read/Compute, без застосування diff і merge.
+- [Мітки](evals/healer/red_builds.jsonl) — [95bd02e](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/commit/95bd02e), [прогноз](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/commit/8510afa) — до [перших пропозицій](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/commit/2de1a95).
+- [Аудит пропозицій](evals/healer/proposal-review.json), [Generation Review Log](docs/generation-review-log.md).
+- [Червоний PR1](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1) — D19 і коментар triage; [PR2 з перевіреною B4-правкою](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/2) — той самий daily. Остаточний статус і загальна API-ціна з CI — в підсумковому записі PR2.
 
-## Результат
+## Відтворення
 
-[PR#1](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/1) змерджено після 30/30 clean. [PR#2 D19](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/pull/2) дав 27/30: впали рівно DIS-006, DIS-002-N, C03-TECHMART; мердж BLOCKED навіть для власника. PR закрив без злиття. Локальний release 5/5 з qwen2.5:3b; публічний release без Ollama блокує deploy. Проміжний clean 29/30 із FX-006-S збережений, повтор не видаю за виправлення. [Облік](reports/cost-summary.json) — тарифна оцінка, не billing.
+Потрібні Docker, Git, доступ до публічних pinned джерел. Ключі тільки в локальному .env або Repository Secret.
 
-## Що перевіряю
-
-Використовую свій L03 golden: 35 кейсів, з них 30 daily та 5 release. До прогонів уточнив customer_id у чотирьох старих dispute-кейсах; assertions, очікування й gate зберіг. Daily hash: `8b5c08a35d3a`. Стенд pinned `74f1995`, агент `gpt-5-mini-2025-08-07`, base.v1, дата `2026-09-15T10:00:00Z`. L11 unit-тести беру з власної пересдачі `c933eae`: manual 6, generated 15; generated — погоджений запасний набір, як зафіксовано в джерелі.
-
-На PR запускаю тільки daily, без судді та повторів. Код виходу безпосередньо визначає статус job. Звіт перевіряю на наявність шести полів і referenced traces, зберігаю артефакт навіть при FAIL. Захист main вимагає `daily` від GitHub Actions і діє на адміністраторів.
-
-## Запуск локально
-
-Docker Compose ≥2.24. Потрібні checkout стенду `sergeytkachenko/paypilot-stand-shared@74f1995` та [власні L11 тести](https://github.com/Dmitriy004/paypilot-hw10-ai-adoption-resit/tree/c933eaecab798152ba1c2e032fd5e8cc8094ffbc). `.env` лишаю локально:
-
-```dotenv
-STAND_DIR=../paypilot-stand-shared
-L11_DIR=../paypilot-hw10-ai-adoption-resit
-JUDGE_BACKEND=ollama
-JUDGE_MODEL=qwen2.5:3b
-OLLAMA_URL=http://host.docker.internal:11434
-```
-
-Стенд повинен бути запущений із власним OpenAI-ключем і зазначеними model/clock. Конфігурація моделі — `stand.model.yml`. Контур скидає навчальну базу перед кейсом; використовую окремий навчальний стенд.
-
-```powershell
-docker compose -f ../paypilot-stand-shared/docker-compose.yml -f stand.model.yml --project-directory ../paypilot-stand-shared up -d stand
+```bash
+export STAND_DIR="$PWD/.task/l14-dependencies/stand"
+export L11_DIR="$PWD/.task/l14-dependencies/l11"
+export L14_APPLY_SYSTEM_FIX=1
+bash scripts/ci_bootstrap_stand.sh --prepare-only
 docker compose run --rm --entrypoint pytest eval tests -q
 docker compose run --rm -e SET=l03 eval --dry-run
-docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean eval
-docker compose run --rm eval --compare reports/local/run-clean.json reports/ci/run-clean.json
+# Оплачуваний запуск лише з власним ключем:
+bash scripts/ci_bootstrap_stand.sh --start
+docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS= eval
+# Перерахунок збереженого виміру без API:
+python scripts/heal_report.py --healer-dir evals/healer
 ```
 
-## Release у периметрі
+Для локального Windows з вичерпаним пулом Docker-мереж використовую ignored override з існуючою навчальною мережею; чистий CI має власну мережу. Зовнішні домашні репозиторії не змінюю.
 
-Суддя L10: `qwen2.5:3b`, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`. Фіксую локальний тег і digest, а не приклад 7b із шаблону. Потрібен працюючий Ollama на 11434.
+Джерела: власний [HW12](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/tree/94d2c5c11c1a8ffdde74118db8094e291945b983), власна лабораторна L14 на a4c3e23 (B1–B6 і історичні C03), офіційний kit sergeytkachenko/paypilot-l14-eval@3fb2574. L11 unit-компаратор успадковано: manual6 та generated15 із погодженого запасного артефакту; це не reference-набір L14. Нові L14 білди, пропозиції та висновки — власного прогону.
 
-```powershell
-docker compose run --rm -e SET=l03 -e GATE=release -e PROFILE=clean -e JUDGE_BACKEND=ollama -e JUDGE_MODEL=qwen2.5:3b -e TRACES=1 eval
-```
-
-Release не запускається від PR. Публічний GitHub-hosted runner не має доступу до моєї Ollama: preflight відмовляє до платних викликів, `deploy` залежить від release й пропускається. Реальний локальний запис зберігаю в `reports/release/`. Self-hosted runner до публічного репозиторію не підключаю. Deploy тут лише демонструє залежність, нічого не розгортає.
-
-## Доступ і межі
-
-API-ключ агента зберігаю лише в Repository Secret `OPENAI_API_KEY`; у judge-контейнері зовнішніх ключів немає. Зовнішній fork PR не отримує секрет GitHub: для повного контрольного запуску потрібна перевірена гілка в цьому репозиторії; довільному коду fork секрет не передаю. Daily не є оцінкою всіх сценаріїв або дозволом автономного продуктового запуску.
+Стенд: 74f1995; модель PayPilot gpt-5-mini-2025-08-07; CI-агент gpt-4.1-mini-2025-04-14; as_of 2026-09-15. У цьому репозиторії branch protection не ввімкнена; workflow читає код, коментує PR і не може сам змінювати його чи мерджити. Реліз не виконувався.

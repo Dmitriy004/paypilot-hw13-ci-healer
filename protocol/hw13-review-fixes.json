@@ -1,0 +1,24 @@
+{
+  "important_findings": {
+    "credential_under_mount": {
+      "regression": "test_bootstrap_supplies_stand_secret_without_writing_it_under_eval_mount",
+      "red": "synthetic secret .env created under stand mount",
+      "fix": "No .env written; startup receives environment only, --env-file /dev/null"
+    },
+    "answer_excerpt_disclosure": {
+      "regression": "test_public_projection_fails_closed_before_writing_secret_excerpt x3",
+      "red": "aggregate/trace/tool result secret sentinels copied",
+      "fix": "Preflight projected payloads and aggregate before any output; workflow upload only when projection succeeds"
+    }
+  },
+  "minor_fixed": "Artifact permalink passed from upload step output instead of run page",
+  "financial_inputs_unchanged": true,
+  "raw_N10_results_unchanged": true,
+  "review_scope": "fresh independent read-only review of complete branch; no actual credential disclosure evidenced",
+  "verification": {
+    "regression_red_failures": 4,
+    "full_suite_green_passed": 36,
+    "full_suite_failed": 0,
+    "raw_output_diff_vs_2de1a95": false
+  }
+}
