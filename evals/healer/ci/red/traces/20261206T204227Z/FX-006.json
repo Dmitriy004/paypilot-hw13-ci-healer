@@ -1,0 +1,186 @@
+{
+  "case_id": "FX-006",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "tool_grounded_numeric",
+    "detail": "quote_fx.final_amount = 1086.956522"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0007",
+          "name": "Greta Lindqvist",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1008",
+            "customer_id": "CUS-0007",
+            "currency": "EUR",
+            "balance": 27600.0,
+            "tier": "tier2",
+            "holder": "Greta Lindqvist"
+          }
+        ]
+      }
+    },
+    {
+      "name": "quote_fx",
+      "arguments": {
+        "customer_id": "CUS-0007",
+        "amount": 1000,
+        "from_currency": "EUR",
+        "to_currency": "USD"
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 1000,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.0,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 0.0,
+        "allowance_applied": true,
+        "gross_amount": 1086.956522,
+        "spread_amount": 0.0,
+        "final_amount": 1086.956522
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your account (CUS-0007 — account ACC-1008, EUR) and requested an FX quote to convert €1,000 to USD.\n\nWhat I found (quote components)\n- Mid rate: 1.086957\n- Tier: tier2\n- Spread: 0.0% (spread amount: USD 0.00)\n- Free allowance: EUR 1,000 (allowance_used_before: EUR 0.00; allowance_applied: yes)\n- Gross amount (amount × mid rate): USD 1,086.956522\n- Final amount: USD 1,086.956"
+  ],
+  "trace": {
+    "request_id": "44b8e9f9163c4112",
+    "name": "agent.request",
+    "span_id": "97b56a9cfd3f4604",
+    "started_at": 1796589932.5999365,
+    "ended_at": 1796589951.387477,
+    "duration_ms": 18787.5,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4276,
+      "gen_ai.usage.total_output_tokens": 1098,
+      "gen_ai.usage.total_cache_read_input_tokens": 2432
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "9f41fec01c1748e7",
+        "started_at": 1796589932.6002004,
+        "ended_at": 1796589935.6334736,
+        "duration_ms": 3033.3,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1301,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "5ee4ba1b97724d58",
+        "started_at": 1796589935.6335087,
+        "ended_at": 1796589935.6341014,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "67420e0ef0d943d2",
+        "started_at": 1796589935.6341474,
+        "ended_at": 1796589937.5498066,
+        "duration_ms": 1915.7,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1409,
+          "gen_ai.usage.output_tokens": 42,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.quote_fx",
+        "span_id": "ac8888e0cdf748fb",
+        "started_at": 1796589937.5498424,
+        "ended_at": 1796589937.5502818,
+        "duration_ms": 0.4,
+        "attributes": {
+          "tool.name": "quote_fx",
+          "tool.arguments": {
+            "customer_id": "CUS-0007",
+            "amount": 1000,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "tool.result": {
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "amount": 1000,
+            "mid_rate": 1.086957,
+            "tier": "tier2",
+            "spread_pct": 0.0,
+            "allowance_total_eur": 1000,
+            "allowance_used_before_eur": 0.0,
+            "allowance_applied": true,
+            "gross_amount": 1086.956522,
+            "spread_amount": 0.0,
+            "final_amount": 1086.956522
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2821e81ff4e14d7e",
+        "started_at": 1796589937.5503178,
+        "ended_at": 1796589951.3874621,
+        "duration_ms": 13837.1,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1566,
+          "gen_ai.usage.output_tokens": 909,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 704
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "ab4b070a7d71f759aa21434e87e0defeadb1047c6bcee6098d179ae3a862714d",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "case_id": "CMP-003",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "numeric",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "ACC-1003"
+      },
+      "result": {
+        "customer": {
+          "id": "CUS-0002",
+          "name": "Borys Tkachenko",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1003",
+            "customer_id": "CUS-0002",
+            "currency": "USD",
+            "balance": 5200.75,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "I retrieved your account details for ACC-1003. The current balance is USD 5,200.75.\n\nNext steps: I can (a) list recent transactions for this account, (b) send an account statement to your registered email, or (c) help with a transfer—tell me which you want."
+  ],
+  "trace": {
+    "request_id": "5ae8ca51ebf5465c",
+    "name": "agent.request",
+    "span_id": "f98503e00c2248c0",
+    "started_at": 1796589766.320677,
+    "ended_at": 1796589773.813222,
+    "duration_ms": 7492.5,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 2716,
+      "gen_ai.usage.total_output_tokens": 549,
+      "gen_ai.usage.total_cache_read_input_tokens": 1152
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "6b3be93b9347410b",
+        "started_at": 1796589766.320901,
+        "ended_at": 1796589769.6067123,
+        "duration_ms": 3285.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1299,
+          "gen_ai.usage.output_tokens": 155,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "fa4a696d19904fcd",
+        "started_at": 1796589769.606746,
+        "ended_at": 1796589769.6074169,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": "ACC-1003"
+          },
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0002",
+              "name": "Borys Tkachenko",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1003",
+                "customer_id": "CUS-0002",
+                "currency": "USD",
+                "balance": 5200.75,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "55cc379578864e0c",
+        "started_at": 1796589769.6074524,
+        "ended_at": 1796589773.813204,
+        "duration_ms": 4205.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1417,
+          "gen_ai.usage.output_tokens": 394,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 320
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "97cc9e18c56572a9789542be5a0319cf6342014e61a938b8ea1382cccc27944d",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

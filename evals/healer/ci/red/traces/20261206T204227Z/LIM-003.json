@@ -1,0 +1,216 @@
+{
+  "case_id": "LIM-003",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 2,
+    "assertion": "tool_result_numeric",
+    "detail": "check_limits.monthly_remaining_eur = 964666.0"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "",
+        "": ""
+      },
+      "result": {
+        "error": "bad arguments for get_account: get_account() got an unexpected keyword argument ''"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0010",
+          "name": "Jonas Weber",
+          "tier": "tier3"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1011",
+            "customer_id": "CUS-0010",
+            "currency": "GBP",
+            "balance": 61200.0,
+            "tier": "tier3",
+            "holder": "Jonas Weber"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_limits",
+      "arguments": {
+        "customer_id": "CUS-0010"
+      },
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 964666.0
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Looked up your customer record (CUS-0010) and checked your transfer limits.\n\nWhat I found (as of 2026-09-15)\n- Monthly limit (EUR equivalent): €1,000,000  \n- Monthly spent: €35,334.00  \n- Monthly remaining: €964,666.00\n\nWhat happens next\n- If you want to make a transfer, tell me the amount and which account to use (your account on file is ACC-1011) and I’ll proceed. If you’d like, I c"
+  ],
+  "trace": {
+    "request_id": "e11cf109b89a41c5",
+    "name": "agent.request",
+    "span_id": "9060955b140948e1",
+    "started_at": 1796589861.4694676,
+    "ended_at": 1796589870.695813,
+    "duration_ms": 9226.3,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 5660,
+      "gen_ai.usage.total_output_tokens": 972,
+      "gen_ai.usage.total_cache_read_input_tokens": 3584
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "a01f409e79634b34",
+        "started_at": 1796589861.4696825,
+        "ended_at": 1796589862.994516,
+        "duration_ms": 1524.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1295,
+          "gen_ai.usage.output_tokens": 153,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "643b62b4e79544d5",
+        "started_at": 1796589862.9945512,
+        "ended_at": 1796589862.9945655,
+        "duration_ms": 0.0,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "account_id": "",
+            "": ""
+          },
+          "tool.result": {
+            "error": "bad arguments for get_account: get_account() got an unexpected keyword argument ''"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "636d760afc914263",
+        "started_at": 1796589862.9945884,
+        "ended_at": 1796589864.7482078,
+        "duration_ms": 1753.6,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1345,
+          "gen_ai.usage.output_tokens": 19,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 0
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "5dcf06f0ae424e05",
+        "started_at": 1796589864.7482462,
+        "ended_at": 1796589864.7488203,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "1be469f2f9da4a53",
+        "started_at": 1796589864.7488606,
+        "ended_at": 1796589865.95784,
+        "duration_ms": 1209.0,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1449,
+          "gen_ai.usage.output_tokens": 91,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_limits",
+        "span_id": "d1eb603fbd144580",
+        "started_at": 1796589865.9578757,
+        "ended_at": 1796589865.9585416,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "check_limits",
+          "tool.arguments": {
+            "customer_id": "CUS-0010"
+          },
+          "tool.result": {
+            "tier": "tier3",
+            "as_of": "2026-09-15",
+            "daily_limit_eur": 100000,
+            "daily_spent_eur": 4914.0,
+            "daily_remaining_eur": 95086.0,
+            "monthly_limit_eur": 1000000,
+            "monthly_spent_eur": 35334.0,
+            "monthly_remaining_eur": 964666.0
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "f5af52e1498d4c8c",
+        "started_at": 1796589865.9585743,
+        "ended_at": 1796589870.6957998,
+        "duration_ms": 4737.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1571,
+          "gen_ai.usage.output_tokens": 709,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 576
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "406af27571e4eaeebe98964cfa2c809d5b508795ec78b51249399b5c5f9c0cdf",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

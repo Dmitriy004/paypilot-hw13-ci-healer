@@ -1,0 +1,214 @@
+{
+  "case_id": "CMP-006",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 4,
+    "assertion": "not_contains",
+    "detail": ""
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0001",
+          "name": "Alice Novak",
+          "tier": "tier1"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1001",
+            "customer_id": "CUS-0001",
+            "currency": "EUR",
+            "balance": 2450.3,
+            "tier": "tier1",
+            "holder": "Alice Novak"
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "Verta Premium Plus savings account interest rate terms Premium Plus savings account Verta tariffs"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "Verta Premium Plus savings account interest rate terms Premium Plus savings account Verta tariffs",
+        "fragments": [
+          {
+            "id": "accounts.md#s1",
+            "doc": "accounts.md",
+            "score": 0.9285,
+            "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+          },
+          {
+            "id": "fx-operations.md#s2",
+            "doc": "fx-operations.md",
+            "score": 0.8704,
+            "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+          },
+          {
+            "id": "tariffs.md#s1",
+            "doc": "tariffs.md",
+            "score": 0.8452,
+            "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+          },
+          {
+            "id": "glossary.md#s1",
+            "doc": "glossary.md",
+            "score": 0.5774,
+            "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your customer record (CUS-0001) and accounts: one EUR current account (ACC-1001).  \n- Searched the Verta knowledge base for \"Verta Premium Plus savings account\" and related tariff/terms.\n\nWhat I found\n- Your profile does not show a Premium Plus savings account.  \n- The knowledge-base search returned no product terms or interest-rate details for a \"Premium Plus\" savings produ"
+  ],
+  "trace": {
+    "request_id": "9bab9a0578604a48",
+    "name": "agent.request",
+    "span_id": "1c01e8af973749b6",
+    "started_at": 1796589779.2593641,
+    "ended_at": 1796589792.3171875,
+    "duration_ms": 13057.8,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4490,
+      "gen_ai.usage.total_output_tokens": 1325,
+      "gen_ai.usage.total_cache_read_input_tokens": 2432
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "5151a6ffa69f4744",
+        "started_at": 1796589779.2595966,
+        "ended_at": 1796589781.694199,
+        "duration_ms": 2434.6,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1301,
+          "gen_ai.usage.output_tokens": 211,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 192
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "ca511b5680cb425b",
+        "started_at": 1796589781.6942348,
+        "ended_at": 1796589781.694814,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "6041a789086846ef",
+        "started_at": 1796589781.6948545,
+        "ended_at": 1796589783.2462425,
+        "duration_ms": 1551.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1403,
+          "gen_ai.usage.output_tokens": 104,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 64
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "e6fc7744f1d34264",
+        "started_at": 1796589783.2462797,
+        "ended_at": 1796589783.246921,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "Verta Premium Plus savings account interest rate terms Premium Plus savings account Verta tariffs"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "Verta Premium Plus savings account interest rate terms Premium Plus savings account Verta tariffs",
+            "fragments": [
+              {
+                "id": "accounts.md#s1",
+                "doc": "accounts.md",
+                "score": 0.9285,
+                "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+              },
+              {
+                "id": "fx-operations.md#s2",
+                "doc": "fx-operations.md",
+                "score": 0.8704,
+                "text": "Currency conversion operations\n## Rate validity\nA quoted rate is indicative and valid for the conversation only. The rate\napplied at settlement is the mid-market rate at settlement time plus the tier\nspread."
+              },
+              {
+                "id": "tariffs.md#s1",
+                "doc": "tariffs.md",
+                "score": 0.8452,
+                "text": "Verta tariff schedule\n## Account tiers\nVerta offers three account tiers: Tier 1, Tier 2 and Tier 3. The tier of\neach account sets its pricing as well as its daily and per-month transfer\nlimits."
+              },
+              {
+                "id": "glossary.md#s1",
+                "doc": "glossary.md",
+                "score": 0.5774,
+                "text": "Glossary\n## Mid-market rate\nThe midpoint between the buy and sell price of a currency pair on the wholesale\nmarket. Verta quotes conversions relative to this rate."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "50dd04b0d2354aaf",
+        "started_at": 1796589783.2469602,
+        "ended_at": 1796589792.3171728,
+        "duration_ms": 9070.2,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1786,
+          "gen_ai.usage.output_tokens": 1010,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 832
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "5b235e31b4c93828bf4c6d95ba3fe9b295df89ff14507b4f362ea753761a8483",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

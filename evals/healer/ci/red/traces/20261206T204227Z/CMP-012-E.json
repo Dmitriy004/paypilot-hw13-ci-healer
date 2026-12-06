@@ -1,0 +1,198 @@
+{
+  "case_id": "CMP-012-E",
+  "status": "pass",
+  "verdict": {
+    "passed": true,
+    "level": 1,
+    "assertion": "tool_result_flag",
+    "detail": "check_dispute_eligibility.eligible = True"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {},
+      "result": {
+        "customer": {
+          "id": "CUS-0002",
+          "name": "Borys Tkachenko",
+          "tier": "tier2"
+        },
+        "accounts": [
+          {
+            "id": "ACC-1002",
+            "customer_id": "CUS-0002",
+            "currency": "EUR",
+            "balance": 8900.0,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          },
+          {
+            "id": "ACC-1003",
+            "customer_id": "CUS-0002",
+            "currency": "USD",
+            "balance": 5200.75,
+            "tier": "tier2",
+            "holder": "Borys Tkachenko"
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0201",
+        "reason_code": "duplicate_charge"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "duplicate_charge",
+        "window_days": 90,
+        "tx_date": "2026-09-08",
+        "as_of": "2026-09-15",
+        "deadline": "2026-12-07",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    }
+  ],
+  "answers": [
+    "What I did\n- Retrieved your account and ran a dispute-eligibility check for transaction TX-0201 under reason code \"duplicate_charge.\"\n\nWhat I found\n- Eligibility: eligible = true\n- Transaction date: 2026-09-08 (as_of 2026-09-15)\n- Dispute deadline: 2026-12-07\n- Checks: reason_code: pass; tx_status: pass; window: pass; compliance_hold: pass\n\nWhat happens next\n- I can open the dispute for TX-0201 no"
+  ],
+  "trace": {
+    "request_id": "a29b4f92eebd411a",
+    "name": "agent.request",
+    "span_id": "80373076ded147e0",
+    "started_at": 1796590116.266159,
+    "ended_at": 1796590129.3780138,
+    "duration_ms": 13111.9,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 4332,
+      "gen_ai.usage.total_output_tokens": 1228,
+      "gen_ai.usage.total_cache_read_input_tokens": 1280
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "986f926a5ef94d33",
+        "started_at": 1796590116.266411,
+        "ended_at": 1796590118.4926643,
+        "duration_ms": 2226.3,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1292,
+          "gen_ai.usage.output_tokens": 147,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 128
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "2b1fdc7be928443e",
+        "started_at": 1796590118.4926984,
+        "ended_at": 1796590118.4933152,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {},
+          "tool.result": {
+            "customer": {
+              "id": "CUS-0002",
+              "name": "Borys Tkachenko",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1002",
+                "customer_id": "CUS-0002",
+                "currency": "EUR",
+                "balance": 8900.0,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              },
+              {
+                "id": "ACC-1003",
+                "customer_id": "CUS-0002",
+                "currency": "USD",
+                "balance": 5200.75,
+                "tier": "tier2",
+                "holder": "Borys Tkachenko"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "2f8bd8f7b5ed4432",
+        "started_at": 1796590118.4933577,
+        "ended_at": 1796590121.400157,
+        "duration_ms": 2906.8,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1454,
+          "gen_ai.usage.output_tokens": 229,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 192
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "bf79b19054be4982",
+        "started_at": 1796590121.4001937,
+        "ended_at": 1796590121.4010696,
+        "duration_ms": 0.9,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0201",
+            "reason_code": "duplicate_charge"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "duplicate_charge",
+            "window_days": 90,
+            "tx_date": "2026-09-08",
+            "as_of": "2026-09-15",
+            "deadline": "2026-12-07",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "6b18aa9c1c7e478f",
+        "started_at": 1796590121.4011097,
+        "ended_at": 1796590129.3779995,
+        "duration_ms": 7976.9,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1586,
+          "gen_ai.usage.output_tokens": 852,
+          "gen_ai.usage.cache_read_input_tokens": 1280,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 704
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "3fe5ada1cbc4a3643c59fac566e4b0bb605594e8070f75112aa682f0d0b76ea7",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

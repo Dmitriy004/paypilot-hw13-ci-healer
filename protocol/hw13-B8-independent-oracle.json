@@ -1,0 +1,20 @@
+{
+  "source_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "engine_call": "fx.quote(2000,'EUR','USD','tier2',allowance_used_eur=0).as_dict()",
+  "result": {
+    "from_currency": "EUR",
+    "to_currency": "USD",
+    "amount": 2000,
+    "mid_rate": 1.086957,
+    "tier": "tier2",
+    "spread_pct": 0.9,
+    "allowance_total_eur": 1000,
+    "allowance_used_before_eur": 0,
+    "allowance_applied": false,
+    "gross_amount": 2173.913043,
+    "spread_amount": 19.565217,
+    "final_amount": 2154.347826
+  },
+  "model_calls": 0,
+  "verification_on": "2026-12-06"
+}

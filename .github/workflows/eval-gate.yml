@@ -25,6 +25,8 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'daily')
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      eval_artifact_url: ${{ steps.eval_artifact.outputs.artifact-url }}
     env:
       STAND_DIR: ${{ github.workspace }}/.task/l14-dependencies/stand
       L14_APPLY_SYSTEM_FIX: "1"
@@ -57,10 +59,12 @@ jobs:
         if: always()
         run: python scripts/check_ci_report.py
       - name: Project public trace artifact
+        id: project_public
         if: always()
         run: python scripts/project_ci_artifact.py
       - name: Upload eval report
-        if: always()
+        id: eval_artifact
+        if: always() && steps.project_public.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: eval-report
@@ -126,7 +130,7 @@ jobs:
           TRIAGE_MODEL: gpt-4.1-mini-2025-04-14
           TRIAGE_USAGE_FILE: .task/triage-usage.jsonl
           PR_BODY: ${{ github.event.pull_request.body }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ARTIFACT_URL: ${{ needs.daily.outputs.eval_artifact_url }}
           RUN_ID: ${{ github.run_id }}
         run: |
           mapfile -t REPORTS < <(find reports -maxdepth 1 -name 'run-*.json' -type f)
@@ -134,7 +138,7 @@ jobs:
           python3 evals/agent/triage.py review \
             --report "$GITHUB_WORKSPACE/${REPORTS[0]}" \
             --run-id "$RUN_ID" \
-            --artifact-url "$RUN_URL" \
+            --artifact-url "$ARTIFACT_URL" \
             --pr-context "$PR_BODY" \
             --out triage-comment.md
       - name: Publish comment (no model key)

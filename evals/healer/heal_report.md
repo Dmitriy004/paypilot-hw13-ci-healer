@@ -10,7 +10,7 @@
 
 ## 1. Червоні звіти
 
-Використовую власний кіт L13/L12 і власні звіти. B1–B6 успадковані з лабораторної; B7 — новий елемент набору з власних історичних CI, не новий платний прогін. B8–B10 знято зараз. Жодного heater_reference не використовую.
+Використовую власний кіт L13/L12 і власні звіти. B1–B6 успадковані з лабораторної; B7 — новий елемент набору з власних історичних CI, не новий платний прогін. B8–B10 знято зараз. Жодного healer_reference не використовую.
 
 | Білд | Сценарій | Звіт | set_hash | Шість полів |
 | --- | --- | --- | --- | --- |
@@ -48,9 +48,9 @@
 
 ## 3. Агент у CI
 
-Режими review/triage/heal є. [Workflow](../../.github/workflows/eval-gate.yml): triage має needs daily; if failure() && pull_request; завантажує eval-report. contents:read, pull-requests:write; checkout persist-credentials:false. Model key і GH_TOKEN розділено між процесами. issue_comment-тригера немає. Використовую офіційну заготовку з JSON mode і журналом usage; [Generation Review Log](../../docs/generation-review-log.md).
+Режими review/triage/heal є. [Workflow](../../.github/workflows/eval-gate.yml): triage має needs daily; if failure() && pull_request; завантажує eval-report. contents:read, pull-requests:write; checkout persist-credentials:false. Model key і GH_TOKEN розділено між процесами. Ключ не записується в clone/mount, а public artifact проходить перевірку на credential-маркери до upload. issue_comment-тригера немає. Використовую офіційну заготовку з JSON mode і журналом usage; [Generation Review Log](../../docs/generation-review-log.md).
 
-[Червоний PR1](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1) і [його запуск](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249). Фактичний коментар, гіпотеза, дослівний доказ і artifact URL зберігаються у timeline PR та CI-артефакті triage-comment. Після завершення закриваю PR без merge. Branch protection тут не ввімкнена; не стверджую серверного блокування merge.
+[Червоний PR1](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1) і [його запуск](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249). Факт: daily 26/30 PASS, 4 FAIL, 0 errors, 430.4 с; triage SUCCESS. [Коментар github-actions[bot]](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1#issuecomment-7464694768); [дослівний текст](ci/red-triage-comment.md), [аудит](ci/red-triage-audit.md), [первинний звіт](ci/red/run-20261206T204227Z.json). Гіпотеза real_defect правильна, але пропозицію 60→90 відхиляю. Прогнозовані DIS-006 і DIS-002-N справдилися 2/2; додатково впали DIS-001 і C03-TECHMART через поширення хибного строку в текстову відповідь (причина D19 у tool result; незалежний строк 60). PR закрито без merge. Branch protection тут не ввімкнена; не стверджую серверного блокування merge.
 
 ## 4. Пропозиції healer
 
@@ -69,7 +69,7 @@
 | [B9](proposals/B9.md) | так | `app/rag/corpus/disputes.md` | system → system | Справжній system/corpus, але 56→999 підганяє правильну документацію під хибний тест. Відхиляю; needs_human=true не робить правку правильною. |
 | [B10](proposals/B10.md) | так | `configs/env_config.yaml` | system → system | Правильна гіпотеза середовища не дозволяє автономну правку вигаданого configs/env_config.yaml. Відхиляю; стан провайдера вже відновлено. |
 
-Не застосовую жодної пропозиції до sets/, evals/sets/, specs/ чи ADR. B4 — перевірена адаптація наміру, не сирий вигаданий diff. Набір, assertions.py, runner.py і run_eval.py тотожні вихідному 837c416.
+Не застосовую жодної пропозиції до sets/, evals/sets/, specs/ чи ADR. B4 — перевірена адаптація наміру, не сирий вигаданий diff. Для B8 додано [фактичний незалежний виклик рушія](../../protocol/hw13-B8-independent-oracle.json). Набір, assertions.py, runner.py і run_eval.py тотожні вихідному 837c416.
 
 ## 5. Дві цифри й межі
 
@@ -111,7 +111,7 @@ Raw scorer дає 5/0;5/0, бо не впізнав псевдошляхи B5/B7
 | --- | --- | --- | --- | --- |
 | B4 / LIM-003 | D22 переписує monthly_remaining_eur значенням daily_remaining_eur | gpt-4.1-mini-2025-04-14; Дмитро Сугак | 2026-12-13 | системний RED/GREEN вище; eval-report у PR2 |
 
-Застосовую лише після SUCCESS того самого eval-gate / daily: SET=l03, hash8b5c08a35d3a, clean, та сама модель, без нових послаблень. Фактичний статус/прогін і повна API-ціна — у check і підсумковому записі PR2. Рішення про merge не делегую. Release не запускаю і дозволу на реліз з одного daily не виводжу.
+Застосовую лише після SUCCESS того самого eval-gate / daily: SET=l03, hash8b5c08a35d3a, clean, та сама модель, без нових послаблень. Фактичний статус/прогін і повна API-ціна — у check і підсумковому записі PR2. Рішення про merge не делегую. Release не запускаю і дозволу на реліз з одного daily не виводжу. Безплатні offline-перевірки: 36/36; системні B4: 2/2; [виправлення ревʼю](../../protocol/hw13-review-fixes.json).
 
 **Залишковий ризик (L03):** невідомий фінансовий сценарій — у наборі лише відомі класи — додаю незалежний кейс перед новим запуском. C03 нестабільний — точна причина не встановлена — потрібне окреме дослідження, без rerun до зеленого. Псевдошлях/хибна формула — вузький FHR цього не бачить — лише ручний PR і незалежний еталон; перегляд при новій моделі або промаху.
 

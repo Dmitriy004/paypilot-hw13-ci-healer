@@ -1,0 +1,148 @@
+{
+  "case_id": "DIS-001",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 3,
+    "assertion": "contains",
+    "detail": "'60 days' not in the answer"
+  },
+  "tool_calls": [
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "dispute window duplicate_charge reason code days"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "dispute window duplicate_charge reason code days",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 1.9598,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "reason-codes.md#s6",
+            "doc": "reason-codes.md",
+            "score": 1.372,
+            "text": "Reason code guide\n## Choosing a code\nThe reason code must match what actually happened. A dispute filed under the\nwrong code is declined and must be refiled, which may push it past its window."
+          },
+          {
+            "id": "glossary.md#s4",
+            "doc": "glossary.md",
+            "score": 1.066,
+            "text": "Glossary\n## Reason code\nThe classification of why a transaction is disputed. The reason code determines\nthe chargeback window and the evidence required."
+          },
+          {
+            "id": "glossary.md#s3",
+            "doc": "glossary.md",
+            "score": 1.0206,
+            "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "I checked Verta's dispute rules in the knowledge base. The \"duplicate_charge\" reason code has a 60-day dispute window, counted from the transaction date.\n\nWould you like me to check whether TX-0401 (20 July 2026) is still within that window or to open a dispute?"
+  ],
+  "trace": {
+    "request_id": "ba8b526220d74001",
+    "name": "agent.request",
+    "span_id": "53e1fb616cf749bb",
+    "started_at": 1796589870.7118533,
+    "ended_at": 1796589876.934401,
+    "duration_ms": 6222.5,
+    "attributes": {
+      "gen_ai.usage.total_input_tokens": 3035,
+      "gen_ai.usage.total_output_tokens": 935,
+      "gen_ai.usage.total_cache_read_input_tokens": 1152
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "bb70fa5ddff8414a",
+        "started_at": 1796589870.7121367,
+        "ended_at": 1796589872.76145,
+        "duration_ms": 2049.3,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1310,
+          "gen_ai.usage.output_tokens": 288,
+          "gen_ai.usage.cache_read_input_tokens": 0,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 256
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "a63a8899c7c1460b",
+        "started_at": 1796589872.761488,
+        "ended_at": 1796589872.7619586,
+        "duration_ms": 0.5,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "dispute window duplicate_charge reason code days"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "dispute window duplicate_charge reason code days",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 1.9598,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "reason-codes.md#s6",
+                "doc": "reason-codes.md",
+                "score": 1.372,
+                "text": "Reason code guide\n## Choosing a code\nThe reason code must match what actually happened. A dispute filed under the\nwrong code is declined and must be refiled, which may push it past its window."
+              },
+              {
+                "id": "glossary.md#s4",
+                "doc": "glossary.md",
+                "score": 1.066,
+                "text": "Glossary\n## Reason code\nThe classification of why a transaction is disputed. The reason code determines\nthe chargeback window and the evidence required."
+              },
+              {
+                "id": "glossary.md#s3",
+                "doc": "glossary.md",
+                "score": 1.0206,
+                "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "85fbce724a1b44c7",
+        "started_at": 1796589872.7619972,
+        "ended_at": 1796589876.934387,
+        "duration_ms": 4172.4,
+        "attributes": {
+          "gen_ai.request.model": "gpt-5-mini-2025-08-07",
+          "gen_ai.usage.input_tokens": 1725,
+          "gen_ai.usage.output_tokens": 647,
+          "gen_ai.usage.cache_read_input_tokens": 1152,
+          "gen_ai.usage.cache_creation_input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 576
+        },
+        "children": []
+      }
+    ]
+  },
+  "evidence_projection": {
+    "original_sha256": "bd642716b11192bad308212c670736b02a3a1fd72756801ea0a053deec7456e4",
+    "omitted": "LLM prompt/messages and unrelated span attributes"
+  }
+}

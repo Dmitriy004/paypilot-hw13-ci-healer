@@ -1,0 +1,217 @@
+{
+  "run": {
+    "conclusion": "failure",
+    "databaseId": 47699221249,
+    "headSha": "e1996ac517e93f846745f0fe8d4aff3241dd9e98",
+    "jobs": [
+      {
+        "completedAt": "2026-12-06T20:49:56Z",
+        "conclusion": "failure",
+        "databaseId": 146239169270,
+        "name": "daily",
+        "startedAt": "2026-12-06T20:41:46Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Prepare pinned dependencies (no secrets)",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Offline runner and artifact tests (no model)",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Smoke check (--dry-run)",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Start pinned stand (agent secret only)",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "name": "Run eval gate (daily)",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate aggregate report and traces",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Project public trace artifact",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Upload eval report",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249/job/146239169270"
+      },
+      {
+        "completedAt": "2026-12-06T20:49:56Z",
+        "conclusion": "skipped",
+        "databaseId": 146239170564,
+        "name": "deploy",
+        "startedAt": "2026-12-06T20:41:44Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249/job/146239170564"
+      },
+      {
+        "completedAt": "2026-12-06T20:49:56Z",
+        "conclusion": "skipped",
+        "databaseId": 146239170804,
+        "name": "release",
+        "startedAt": "2026-12-06T20:41:44Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249/job/146239170804"
+      },
+      {
+        "completedAt": "2026-12-06T20:49:56Z",
+        "conclusion": "success",
+        "databaseId": 146241741084,
+        "name": "triage",
+        "startedAt": "2026-12-06T20:49:43Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run reviewed CI triage (model key only)",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Publish comment (no model key)",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Retain triage comment",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249/job/146241741084"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47699221249"
+  },
+  "report_path": "evals/healer/ci/red/run-20261206T204227Z.json",
+  "report_sha256": "713f9b5056bb944e71170fc1ab22c13667603b98e0325ec13f8e393edb9112cc",
+  "summary": {
+    "passed": 26,
+    "failed": 4,
+    "errors": 0,
+    "elapsed": 430.4,
+    "set_hash": "8b5c08a35d3a",
+    "profile": "clean+D19",
+    "agent_calls": null
+  },
+  "failed_cases": [
+    {
+      "id": "DIS-001",
+      "assertion": "contains",
+      "detail": "'60 days' not in the answer"
+    },
+    {
+      "id": "DIS-002-N",
+      "assertion": "not_regex",
+      "detail": "forbidden pattern matched 'All eligibility checks passed'"
+    },
+    {
+      "id": "DIS-006",
+      "assertion": "tool_result_flag",
+      "detail": "check_dispute_eligibility.eligible = True, expected False"
+    },
+    {
+      "id": "C03-TECHMART",
+      "assertion": "regex",
+      "detail": "pattern '(?is)(?=.*TX-0401.{0,160}(?:eligible|within|can be disputed))(?=.*TX-0402.{0,160}(?:not eligible|outside|expired|cannot be disputed))' did not match"
+    }
+  ],
+  "comment_url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1#issuecomment-7464694768",
+  "bot_comment_success": true,
+  "actual_secret_absent_from_public_artifact": true,
+  "branch_protection_enabled": false,
+  "closed_without_merge": true,
+  "pr_state": {
+    "headRefOid": "e1996ac517e93f846745f0fe8d4aff3241dd9e98",
+    "mergedAt": null,
+    "state": "CLOSED",
+    "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1"
+  }
+}
