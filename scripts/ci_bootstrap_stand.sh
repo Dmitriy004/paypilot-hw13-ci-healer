@@ -35,6 +35,11 @@ clone_pinned https://github.com/sergeytkachenko/paypilot-stand-shared.git "$STAN
 clone_pinned https://github.com/Dmitriy004/paypilot-hw10-ai-adoption-resit.git "$L11_SHA" "$L11_PATH"
 if [ "${GATE:-daily}" = "daily" ]; then
   cp -- "$KIT_ROOT/stand_candidate/app/agent/tools.py" "$STAND_PATH/app/agent/tools.py"
+elif [ "${GATE:-daily}" = "release" ]; then
+  if ! git -C "$STAND_PATH" diff --quiet "$STAND_SHA" -- app/agent/tools.py; then
+    echo "Release requires unchanged pinned tools.py; use a separate clean checkout" >&2
+    exit 2
+  fi
 fi
 test -f "$L11_PATH/tests/manual/test_fx_manual.py"
 test -f "$L11_PATH/tests/generated/test_fx_generated.py"
