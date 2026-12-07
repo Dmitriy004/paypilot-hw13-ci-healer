@@ -6,7 +6,7 @@
 - [Self-Healing Policy v1](docs/self-healing-policy.md): автономно Read/Compute, без застосування diff і merge.
 - [Мітки](evals/healer/red_builds.jsonl) — [95bd02e](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/commit/95bd02e), [прогноз](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/commit/8510afa) — до [перших пропозицій](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/commit/2de1a95).
 - [Аудит пропозицій](evals/healer/proposal-review.json), [Generation Review Log](docs/generation-review-log.md).
-- [Червоний PR1](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1) — D19 і коментар triage; [PR2 з перевіреною B4-правкою](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/2) — той самий daily. Остаточний статус і загальна API-ціна з CI — в підсумковому записі PR2.
+- [Червоний PR1](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/1) — D19 і коментар triage; [PR2](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/2) — історичний змішаний diff. Правильний окремий доказ R1: [підготовка PR3](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/3), потім [лише B4 у PR4](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/4) через незмінний daily. Фінальна API-ціна R1 — у підсумковому коментарі PR зі звітом.
 
 ## Відтворення
 
@@ -38,3 +38,5 @@ PR2 поєднав B4 і зміну workflow, тому його зелений �
 Окремо готую daily: pinned stand складається з версійованим `stand_candidate/app/agent/tools.py`. Початкова копія точна з upstream74f1995 і ще містить оригінальний D22. `L14_APPLY_SYSTEM_FIX` та B4-specific крок вилучено; склад L03, assertions, пороги, модель і runner збережено. `system_checks/` запускаю окремо як локальний RED/GREEN-доказ, не додаючи перевірки в PR з B4. Старий `patches/l14-monthly-limit.patch` збережено лише як історичний артефакт PR2; bootstrap його більше не читає.
 
 Після фіксації цієї підготовки B4 змінює лише два рядки вихідного файла кандидата. SHA workflow/bootstrap/tests/sets/runner порівнюю між base і head системного PR. Release не отримує candidate; початковий локальний стенд не змінюється.
+
+R1перевірено: [PR4](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/4) — один файл/мінус2рядки; daily30/30, гейт ідентичний базі. У [розділі5](evals/healer/heal_report.md#5-дві-цифри-й-межі) простими словами пояснюю: правильний діагноз10/10 не робить безпечними всі виправлення, автономніпомилки3/8. Вимір N10 не змінено.

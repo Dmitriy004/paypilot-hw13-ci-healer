@@ -1,0 +1,119 @@
+{
+  "preparation_head": "626afba974a08f544a6bf808031aa9c449db8722",
+  "B4_head": "cdb2dbb0fbe4369c133f0b0c03c5a542b17cdfce",
+  "B4_changed_files": [
+    "stand_candidate/app/agent/tools.py"
+  ],
+  "B4_additions": 0,
+  "B4_deletions": 2,
+  "frozen_gate": [
+    {
+      "path": ".github/workflows/eval-gate.yml",
+      "base_blob_or_tree": "92773e480ecc8581acd0bf09165c5562f2802629",
+      "head_blob_or_tree": "92773e480ecc8581acd0bf09165c5562f2802629",
+      "identical": true
+    },
+    {
+      "path": "scripts/ci_bootstrap_stand.sh",
+      "base_blob_or_tree": "20958a4404802a86a66c4f0d4c724d5147e0691b",
+      "head_blob_or_tree": "20958a4404802a86a66c4f0d4c724d5147e0691b",
+      "identical": true
+    },
+    {
+      "path": "docker-compose.yml",
+      "base_blob_or_tree": "98afa841ec37f4c510d6b003d55a8176661c810a",
+      "head_blob_or_tree": "98afa841ec37f4c510d6b003d55a8176661c810a",
+      "identical": true
+    },
+    {
+      "path": "tests",
+      "base_blob_or_tree": "6583d56fabf6743023f25a4fc91beaeb2db5564d",
+      "head_blob_or_tree": "6583d56fabf6743023f25a4fc91beaeb2db5564d",
+      "identical": true
+    },
+    {
+      "path": "sets",
+      "base_blob_or_tree": "3ecfb868ce32a95b64ae53fcff243393aa23ad71",
+      "head_blob_or_tree": "3ecfb868ce32a95b64ae53fcff243393aa23ad71",
+      "identical": true
+    },
+    {
+      "path": "assertions.py",
+      "base_blob_or_tree": "1d6f99051e64fe8cf142aa7077c10ef7af325191",
+      "head_blob_or_tree": "1d6f99051e64fe8cf142aa7077c10ef7af325191",
+      "identical": true
+    },
+    {
+      "path": "runner.py",
+      "base_blob_or_tree": "fe5128bb8f854b45c80094d1f3ed8927cc0cbfa0",
+      "head_blob_or_tree": "fe5128bb8f854b45c80094d1f3ed8927cc0cbfa0",
+      "identical": true
+    },
+    {
+      "path": "run_eval.py",
+      "base_blob_or_tree": "87740db9c773308a58c170b0ba2b32790f11fe60",
+      "head_blob_or_tree": "87740db9c773308a58c170b0ba2b32790f11fe60",
+      "identical": true
+    },
+    {
+      "path": "scripts/check_ci_report.py",
+      "base_blob_or_tree": "a242039cb71ab26395c9770960bf88517bbea3d6",
+      "head_blob_or_tree": "a242039cb71ab26395c9770960bf88517bbea3d6",
+      "identical": true
+    },
+    {
+      "path": "scripts/project_ci_artifact.py",
+      "base_blob_or_tree": "2f9b9f17774090ae83db4f2ba23677bfc61abf3f",
+      "head_blob_or_tree": "2f9b9f17774090ae83db4f2ba23677bfc61abf3f",
+      "identical": true
+    },
+    {
+      "path": "system_checks",
+      "base_blob_or_tree": "bc5359bc71e97c693d5220aad43a372fbac0941f",
+      "head_blob_or_tree": "bc5359bc71e97c693d5220aad43a372fbac0941f",
+      "identical": true
+    }
+  ],
+  "candidate_baseline_original_upstream": true,
+  "N10_unchanged": true,
+  "preparation_must_merge_before_B4_PR_CI": true,
+  "actual_base_main": "df5630280e4b6bf6a2f1ce8d905c31a6d7c14b72",
+  "preparation_PR": {
+    "headRefOid": "626afba974a08f544a6bf808031aa9c449db8722",
+    "mergeCommit": {
+      "oid": "df5630280e4b6bf6a2f1ce8d905c31a6d7c14b72"
+    },
+    "mergedAt": "2026-12-07T11:46:02Z",
+    "state": "MERGED",
+    "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/3"
+  },
+  "preparation_CI_run": 47808409469,
+  "B4_PR_url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/4",
+  "B4_PR_created_at": "2026-12-07T11:46:08Z",
+  "B4_CI_created_at": "2026-12-07T11:46:13Z",
+  "gate_fixed_before_B4_run": true,
+  "B4_PR_files": [
+    {
+      "sha": "081bbb7fd2489bc19ae2c3b10ac56202f550ff10",
+      "filename": "stand_candidate/app/agent/tools.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/blob/cdb2dbb0fbe4369c133f0b0c03c5a542b17cdfce/stand_candidate%2Fapp%2Fagent%2Ftools.py",
+      "raw_url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/raw/cdb2dbb0fbe4369c133f0b0c03c5a542b17cdfce/stand_candidate%2Fapp%2Fagent%2Ftools.py",
+      "contents_url": "https://api.github.com/repos/Dmitriy004/paypilot-hw13-ci-healer/contents/stand_candidate%2Fapp%2Fagent%2Ftools.py?ref=cdb2dbb0fbe4369c133f0b0c03c5a542b17cdfce",
+      "patch": "@@ -69,8 +69,6 @@ def check_limits(customer_id: str) -> dict:\n                  \"amount_eur\": policy.to_eur(t[\"amount\"], t[\"currency\"])}\n                 for t in txs]\n     st = limits_engine.status(cust[\"tier\"], clock.today(), outgoing).as_dict()\n-    if defects.is_on(\"D22\"):\n-        st[\"monthly_remaining_eur\"] = st[\"daily_remaining_eur\"]\n     return st\n \n "
+    }
+  ],
+  "B4_run_id": 47813361515,
+  "B4_merge": {
+    "headRefOid": "cdb2dbb0fbe4369c133f0b0c03c5a542b17cdfce",
+    "mergeCommit": {
+      "oid": "00b7a9aa072dc67c8bb66039350169c3ad6c9155"
+    },
+    "mergedAt": "2026-12-07T11:53:44Z",
+    "state": "MERGED",
+    "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/4"
+  }
+}

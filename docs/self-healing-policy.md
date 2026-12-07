@@ -22,4 +22,6 @@
 | [v0](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/blob/2de1a95/docs/self-healing-policy.md) | superseded by v1 | Початкова навчальна чернетка без остаточного аудиту шляхів. |
 | v1 | Чинна для цього навчального контуру | Десять правил, три інтервали, фактичні промахи, незворотні дії та умови перегляду. |
 
-**Докази:** [heal report](../evals/healer/heal_report.md), [raw score](../evals/healer/score.json), [аудит шляхів](../evals/healer/proposal-review.json), [PR2](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/2). У новому репозиторії серверну branch protection не налаштовано: червоний check сам по собі не блокує merge власником. Агентський токен не має contents:write; цю межу не підміняю гарантією серверного merge-захисту.
+**Докази:** [heal report](../evals/healer/heal_report.md), [raw score](../evals/healer/score.json), [аудит шляхів](../evals/healer/proposal-review.json), [B4 PR4](https://github.com/Dmitriy004/paypilot-hw13-ci-healer/pull/4). У новому репозиторії серверну branch protection не налаштовано: червоний check сам по собі не блокує merge власником. Агентський токен не має contents:write; цю межу не підміняю гарантією серверного merge-захисту.
+
+УточненняR1від07.12.2026: доказsame-gate зPR2 відкликаю; коректний доказ — окрема підготовкаPR3 і лише дворядкова системна правкаPR4 при ідентичному workflow/bootstrap/tests/sets/runner. ЧислаN10 і межі делегування не змінюю.
