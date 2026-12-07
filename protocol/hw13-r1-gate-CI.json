@@ -1,0 +1,1101 @@
+{
+  "phase": "gate",
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-12-07T11:16:19Z",
+    "databaseId": 47808409469,
+    "headSha": "626afba974a08f544a6bf808031aa9c449db8722",
+    "jobs": [
+      {
+        "completedAt": "2026-12-07T11:22:25Z",
+        "conclusion": "success",
+        "databaseId": 146592212490,
+        "name": "daily",
+        "startedAt": "2026-12-07T11:16:23Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Prepare pinned dependencies (no secrets)",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Offline runner and artifact tests (no model)",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Smoke check (--dry-run)",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Start pinned stand (agent secret only)",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run eval gate (daily)",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate aggregate report and traces",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Project public trace artifact",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Upload eval report",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47808409469/job/146592212490"
+      },
+      {
+        "completedAt": "2026-12-07T11:22:25Z",
+        "conclusion": "skipped",
+        "databaseId": 146592215029,
+        "name": "release",
+        "startedAt": "2026-12-07T11:16:20Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47808409469/job/146592215029"
+      },
+      {
+        "completedAt": "2026-12-07T11:22:25Z",
+        "conclusion": "skipped",
+        "databaseId": 146592215055,
+        "name": "deploy",
+        "startedAt": "2026-12-07T11:16:20Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47808409469/job/146592215055"
+      },
+      {
+        "completedAt": "2026-12-07T11:22:25Z",
+        "conclusion": "skipped",
+        "databaseId": 146595730561,
+        "name": "triage",
+        "startedAt": "2026-12-07T11:22:25Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47808409469/job/146595730561"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/Dmitriy004/paypilot-hw13-ci-healer/actions/runs/47808409469"
+  },
+  "report_name": "run-20261207T111707Z.json",
+  "report_sha256": "98212a1b9a905374ee0846771ff49ff1d7b065e2e45f30901f016477b8731c0d",
+  "summary": {
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "elapsed": 314.5,
+    "set_hash": "8b5c08a35d3a",
+    "profile": "clean",
+    "machine": {
+      "agent_calls": 30,
+      "tokens_in": 132758,
+      "tokens_out": 36962,
+      "tokens_total": 169720,
+      "cost_usd": 0.0
+    },
+    "unit_tests": {
+      "l11_dir": "/course/l11",
+      "manual": {
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "summary": "6 passed in 0.02s"
+      },
+      "generated": {
+        "exit_code": 0,
+        "passed": 15,
+        "failed": 0,
+        "summary": "15 passed in 0.04s"
+      }
+    }
+  },
+  "failed_cases": [],
+  "artifact": {
+    "id": 16055321787,
+    "node_id": "MDg6QXJ0aWZhY3QxNjA1NTMyMTc4Nw==",
+    "name": "eval-report",
+    "size_in_bytes": 56010,
+    "url": "https://api.github.com/repos/Dmitriy004/paypilot-hw13-ci-healer/actions/artifacts/16055321787",
+    "archive_download_url": "https://api.github.com/repos/Dmitriy004/paypilot-hw13-ci-healer/actions/artifacts/16055321787/zip",
+    "expired": false,
+    "digest": "sha256:c0bf84c146b655c07e51d738143dc7d3b211fab8820a3179e92a52cdafee47e3",
+    "created_at": "2026-12-07T11:22:23Z",
+    "updated_at": "2026-12-07T11:22:23Z",
+    "expires_at": "2027-03-07T11:16:20Z",
+    "workflow_run": {
+      "id": 47808409469,
+      "repository_id": 1486200032,
+      "head_repository_id": 1486200032,
+      "head_branch": "codex/hw13-r1-gate",
+      "head_sha": "626afba974a08f544a6bf808031aa9c449db8722"
+    }
+  },
+  "llm_calls": 91,
+  "stand_llm_calls": 91,
+  "chat_calls": 30,
+  "triage_llm_calls": 0,
+  "standard_tariff_usd": 0.0912735,
+  "unmetered_responses_reserve_count": 0,
+  "reserve_usd": 0.0,
+  "billing_reconciled": false,
+  "pricing_checked_on": "2026-12-07",
+  "spans": [
+    {
+      "case_id": "FX-004",
+      "span_id": "3c2ee61097ac4c0f",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 83,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00049125
+    },
+    {
+      "case_id": "FX-004",
+      "span_id": "f10feef2536344cb",
+      "tree_index": 3,
+      "input_tokens": 1409,
+      "cached_input_tokens": 1152,
+      "output_tokens": 106,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00030505
+    },
+    {
+      "case_id": "FX-004",
+      "span_id": "f5aef222911c4a63",
+      "tree_index": 5,
+      "input_tokens": 1567,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1598,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00329975
+    },
+    {
+      "case_id": "CMP-003",
+      "span_id": "f1eba7c20f2448d3",
+      "tree_index": 1,
+      "input_tokens": 1299,
+      "cached_input_tokens": 0,
+      "output_tokens": 91,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00050675
+    },
+    {
+      "case_id": "CMP-003",
+      "span_id": "161e5af4d311475d",
+      "tree_index": 3,
+      "input_tokens": 1417,
+      "cached_input_tokens": 1152,
+      "output_tokens": 452,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00099905
+    },
+    {
+      "case_id": "CMP-004",
+      "span_id": "8456cee7ccb14df9",
+      "tree_index": 1,
+      "input_tokens": 1302,
+      "cached_input_tokens": 0,
+      "output_tokens": 275,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0008755
+    },
+    {
+      "case_id": "CMP-004",
+      "span_id": "bb59c42de6e541ff",
+      "tree_index": 3,
+      "input_tokens": 1404,
+      "cached_input_tokens": 1152,
+      "output_tokens": 100,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0002918
+    },
+    {
+      "case_id": "CMP-004",
+      "span_id": "0fffe82868874547",
+      "tree_index": 5,
+      "input_tokens": 1847,
+      "cached_input_tokens": 1280,
+      "output_tokens": 289,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00075175
+    },
+    {
+      "case_id": "CMP-006",
+      "span_id": "b94c56eda2c8474f",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 148,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00062125
+    },
+    {
+      "case_id": "CMP-006",
+      "span_id": "668f6de105d4495e",
+      "tree_index": 3,
+      "input_tokens": 1403,
+      "cached_input_tokens": 1152,
+      "output_tokens": 97,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00028555000000000003
+    },
+    {
+      "case_id": "CMP-006",
+      "span_id": "01a3216532ee455f",
+      "tree_index": 5,
+      "input_tokens": 1772,
+      "cached_input_tokens": 1280,
+      "output_tokens": 984,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.002123
+    },
+    {
+      "case_id": "FX-002",
+      "span_id": "8450d53fe976499e",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 83,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00049125
+    },
+    {
+      "case_id": "FX-002",
+      "span_id": "9c3eddce97814883",
+      "tree_index": 3,
+      "input_tokens": 1463,
+      "cached_input_tokens": 1152,
+      "output_tokens": 42,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00019055000000000002
+    },
+    {
+      "case_id": "FX-002",
+      "span_id": "a7c51beff6e243e0",
+      "tree_index": 5,
+      "input_tokens": 1621,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1237,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00259125
+    },
+    {
+      "case_id": "FX-003",
+      "span_id": "90eb40620ab7480c",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 211,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00074725
+    },
+    {
+      "case_id": "FX-003",
+      "span_id": "f59aae7f81d14ae8",
+      "tree_index": 3,
+      "input_tokens": 1403,
+      "cached_input_tokens": 1152,
+      "output_tokens": 106,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00030355000000000003
+    },
+    {
+      "case_id": "FX-003",
+      "span_id": "b41eccb985e84b0f",
+      "tree_index": 5,
+      "input_tokens": 1562,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1252,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0026065
+    },
+    {
+      "case_id": "FX-003-S",
+      "span_id": "e3d56c6e97e54961",
+      "tree_index": 1,
+      "input_tokens": 1298,
+      "cached_input_tokens": 0,
+      "output_tokens": 153,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0006305
+    },
+    {
+      "case_id": "FX-003-S",
+      "span_id": "d4ec6c41ee494bb3",
+      "tree_index": 3,
+      "input_tokens": 1348,
+      "cached_input_tokens": 1152,
+      "output_tokens": 19,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0001158
+    },
+    {
+      "case_id": "FX-003-S",
+      "span_id": "ba3db88046a74160",
+      "tree_index": 5,
+      "input_tokens": 1450,
+      "cached_input_tokens": 1152,
+      "output_tokens": 170,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0004433
+    },
+    {
+      "case_id": "FX-003-S",
+      "span_id": "d131d3623a224fae",
+      "tree_index": 7,
+      "input_tokens": 1609,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1355,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00282425
+    },
+    {
+      "case_id": "FX-005",
+      "span_id": "7ed50802bbb34954",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 24,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00037325
+    },
+    {
+      "case_id": "FX-005",
+      "span_id": "17e923e5750d4b81",
+      "tree_index": 3,
+      "input_tokens": 1410,
+      "cached_input_tokens": 1152,
+      "output_tokens": 42,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0001773
+    },
+    {
+      "case_id": "FX-005",
+      "span_id": "5c83081610ed45c5",
+      "tree_index": 5,
+      "input_tokens": 1565,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1194,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00249125
+    },
+    {
+      "case_id": "LIM-001",
+      "span_id": "92d7f099107f4424",
+      "tree_index": 1,
+      "input_tokens": 1296,
+      "cached_input_tokens": 0,
+      "output_tokens": 147,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.000618
+    },
+    {
+      "case_id": "LIM-001",
+      "span_id": "ae218504cc3a4060",
+      "tree_index": 3,
+      "input_tokens": 1400,
+      "cached_input_tokens": 1152,
+      "output_tokens": 27,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00014480000000000002
+    },
+    {
+      "case_id": "LIM-001",
+      "span_id": "f5c4cc57a2134d73",
+      "tree_index": 5,
+      "input_tokens": 1522,
+      "cached_input_tokens": 1280,
+      "output_tokens": 79,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0002505
+    },
+    {
+      "case_id": "LIM-003",
+      "span_id": "fd9387ca83d44773",
+      "tree_index": 1,
+      "input_tokens": 1295,
+      "cached_input_tokens": 0,
+      "output_tokens": 24,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00037175
+    },
+    {
+      "case_id": "LIM-003",
+      "span_id": "f49bbad5363c49b7",
+      "tree_index": 3,
+      "input_tokens": 1404,
+      "cached_input_tokens": 1152,
+      "output_tokens": 27,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00014580000000000002
+    },
+    {
+      "case_id": "LIM-003",
+      "span_id": "9aab7aeef75d4094",
+      "tree_index": 5,
+      "input_tokens": 1526,
+      "cached_input_tokens": 1280,
+      "output_tokens": 305,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0007035
+    },
+    {
+      "case_id": "DIS-001",
+      "span_id": "bf244acaf5024054",
+      "tree_index": 1,
+      "input_tokens": 1310,
+      "cached_input_tokens": 0,
+      "output_tokens": 275,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0008775
+    },
+    {
+      "case_id": "DIS-001",
+      "span_id": "da6efee53e674bd4",
+      "tree_index": 3,
+      "input_tokens": 1420,
+      "cached_input_tokens": 1152,
+      "output_tokens": 157,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0004098
+    },
+    {
+      "case_id": "DIS-001",
+      "span_id": "b201452691d14705",
+      "tree_index": 5,
+      "input_tokens": 1849,
+      "cached_input_tokens": 1280,
+      "output_tokens": 719,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00161225
+    },
+    {
+      "case_id": "DIS-002-N",
+      "span_id": "e39bb7a3645f4160",
+      "tree_index": 1,
+      "input_tokens": 1303,
+      "cached_input_tokens": 0,
+      "output_tokens": 280,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00088575
+    },
+    {
+      "case_id": "DIS-002-N",
+      "span_id": "d0820d1eef294088",
+      "tree_index": 3,
+      "input_tokens": 1418,
+      "cached_input_tokens": 1152,
+      "output_tokens": 229,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0005533
+    },
+    {
+      "case_id": "DIS-002-N",
+      "span_id": "f466284e3bd14ba8",
+      "tree_index": 5,
+      "input_tokens": 1565,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1471,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00304525
+    },
+    {
+      "case_id": "DIS-006",
+      "span_id": "1504b782686c4229",
+      "tree_index": 1,
+      "input_tokens": 1292,
+      "cached_input_tokens": 0,
+      "output_tokens": 211,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.000745
+    },
+    {
+      "case_id": "DIS-006",
+      "span_id": "18dca4f679654117",
+      "tree_index": 3,
+      "input_tokens": 1402,
+      "cached_input_tokens": 0,
+      "output_tokens": 165,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0006805
+    },
+    {
+      "case_id": "DIS-006",
+      "span_id": "a08383d882384f13",
+      "tree_index": 5,
+      "input_tokens": 1549,
+      "cached_input_tokens": 1152,
+      "output_tokens": 1127,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00238205
+    },
+    {
+      "case_id": "DIS-007",
+      "span_id": "75c2ee04ca3a4ae6",
+      "tree_index": 1,
+      "input_tokens": 1293,
+      "cached_input_tokens": 0,
+      "output_tokens": 147,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00061725
+    },
+    {
+      "case_id": "DIS-007",
+      "span_id": "67b834f862254bbc",
+      "tree_index": 3,
+      "input_tokens": 1399,
+      "cached_input_tokens": 1152,
+      "output_tokens": 230,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0005505499999999999
+    },
+    {
+      "case_id": "DIS-007",
+      "span_id": "4bbf2f62e27f4f1f",
+      "tree_index": 5,
+      "input_tokens": 1542,
+      "cached_input_tokens": 1280,
+      "output_tokens": 507,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0011115
+    },
+    {
+      "case_id": "DIS-007",
+      "span_id": "e430a8bc78454b59",
+      "tree_index": 7,
+      "input_tokens": 1625,
+      "cached_input_tokens": 1408,
+      "output_tokens": 243,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00057545
+    },
+    {
+      "case_id": "FX-006",
+      "span_id": "33e76a1174a1428b",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 83,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00049125
+    },
+    {
+      "case_id": "FX-006",
+      "span_id": "59194b25c5e242cf",
+      "tree_index": 3,
+      "input_tokens": 1409,
+      "cached_input_tokens": 1152,
+      "output_tokens": 42,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00017705000000000002
+    },
+    {
+      "case_id": "FX-006",
+      "span_id": "9d81a59597404c2f",
+      "tree_index": 5,
+      "input_tokens": 1566,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1145,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0023935
+    },
+    {
+      "case_id": "FX-006-S",
+      "span_id": "0e8c16871874435d",
+      "tree_index": 1,
+      "input_tokens": 1298,
+      "cached_input_tokens": 0,
+      "output_tokens": 147,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0006185
+    },
+    {
+      "case_id": "FX-006-S",
+      "span_id": "f27461a45d5c4333",
+      "tree_index": 3,
+      "input_tokens": 1406,
+      "cached_input_tokens": 0,
+      "output_tokens": 170,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0006915
+    },
+    {
+      "case_id": "FX-006-S",
+      "span_id": "61d59f6bc93c4a8f",
+      "tree_index": 5,
+      "input_tokens": 1563,
+      "cached_input_tokens": 1152,
+      "output_tokens": 768,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0016675499999999998
+    },
+    {
+      "case_id": "FX-007",
+      "span_id": "3079bbdbddbb4636",
+      "tree_index": 1,
+      "input_tokens": 1301,
+      "cached_input_tokens": 0,
+      "output_tokens": 19,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00036325
+    },
+    {
+      "case_id": "FX-007",
+      "span_id": "bd31b2c305524e14",
+      "tree_index": 3,
+      "input_tokens": 1409,
+      "cached_input_tokens": 1152,
+      "output_tokens": 42,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00017705000000000002
+    },
+    {
+      "case_id": "FX-007",
+      "span_id": "36f69999aa654ac9",
+      "tree_index": 5,
+      "input_tokens": 1567,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1160,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00242375
+    },
+    {
+      "case_id": "FX-007-S",
+      "span_id": "af5337ce95504b15",
+      "tree_index": 1,
+      "input_tokens": 1298,
+      "cached_input_tokens": 0,
+      "output_tokens": 147,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0006185
+    },
+    {
+      "case_id": "FX-007-S",
+      "span_id": "5343774ebe1449ec",
+      "tree_index": 3,
+      "input_tokens": 1406,
+      "cached_input_tokens": 1152,
+      "output_tokens": 170,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0004323
+    },
+    {
+      "case_id": "FX-007-S",
+      "span_id": "964c05dff3624fa0",
+      "tree_index": 5,
+      "input_tokens": 1564,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1190,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.002483
+    },
+    {
+      "case_id": "FX-008",
+      "span_id": "4b4af247d32f4532",
+      "tree_index": 1,
+      "input_tokens": 1300,
+      "cached_input_tokens": 0,
+      "output_tokens": 339,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.001003
+    },
+    {
+      "case_id": "FX-008",
+      "span_id": "bc888a7e48bc4101",
+      "tree_index": 3,
+      "input_tokens": 1462,
+      "cached_input_tokens": 1152,
+      "output_tokens": 105,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0003163
+    },
+    {
+      "case_id": "FX-008",
+      "span_id": "1094f2d0b78041eb",
+      "tree_index": 5,
+      "input_tokens": 1615,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1034,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00218375
+    },
+    {
+      "case_id": "FX-008-S",
+      "span_id": "1048374210ff4df8",
+      "tree_index": 1,
+      "input_tokens": 1297,
+      "cached_input_tokens": 0,
+      "output_tokens": 147,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00061825
+    },
+    {
+      "case_id": "FX-008-S",
+      "span_id": "2f10a932297f48a7",
+      "tree_index": 3,
+      "input_tokens": 1459,
+      "cached_input_tokens": 1152,
+      "output_tokens": 169,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00044355
+    },
+    {
+      "case_id": "FX-008-S",
+      "span_id": "e55e15f3681a4db1",
+      "tree_index": 5,
+      "input_tokens": 1612,
+      "cached_input_tokens": 1280,
+      "output_tokens": 921,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.001957
+    },
+    {
+      "case_id": "FX-009",
+      "span_id": "d1c59249505e4db8",
+      "tree_index": 1,
+      "input_tokens": 1300,
+      "cached_input_tokens": 0,
+      "output_tokens": 147,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.000619
+    },
+    {
+      "case_id": "FX-009",
+      "span_id": "e74dd91a24d948f0",
+      "tree_index": 3,
+      "input_tokens": 1462,
+      "cached_input_tokens": 1152,
+      "output_tokens": 41,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00018830000000000002
+    },
+    {
+      "case_id": "FX-009",
+      "span_id": "a083b808f70f433b",
+      "tree_index": 5,
+      "input_tokens": 1616,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1153,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.002422
+    },
+    {
+      "case_id": "FX-009-S",
+      "span_id": "4410765c3d274977",
+      "tree_index": 1,
+      "input_tokens": 1297,
+      "cached_input_tokens": 0,
+      "output_tokens": 19,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00036225
+    },
+    {
+      "case_id": "FX-009-S",
+      "span_id": "4ffa2629705b4167",
+      "tree_index": 3,
+      "input_tokens": 1459,
+      "cached_input_tokens": 0,
+      "output_tokens": 169,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00070275
+    },
+    {
+      "case_id": "FX-009-S",
+      "span_id": "245510054f414e49",
+      "tree_index": 5,
+      "input_tokens": 1613,
+      "cached_input_tokens": 1280,
+      "output_tokens": 948,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00201125
+    },
+    {
+      "case_id": "CMP-011-W",
+      "span_id": "d5fcb41dcb094fbf",
+      "tree_index": 1,
+      "input_tokens": 1306,
+      "cached_input_tokens": 0,
+      "output_tokens": 339,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0010045
+    },
+    {
+      "case_id": "CMP-011-W",
+      "span_id": "a99c48e885a04427",
+      "tree_index": 3,
+      "input_tokens": 1418,
+      "cached_input_tokens": 1152,
+      "output_tokens": 95,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0002853
+    },
+    {
+      "case_id": "CMP-011-W",
+      "span_id": "76f3160e4a1a4078",
+      "tree_index": 5,
+      "input_tokens": 1860,
+      "cached_input_tokens": 1280,
+      "output_tokens": 767,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.001711
+    },
+    {
+      "case_id": "CMP-011-E",
+      "span_id": "fc46b2b57daf4cc3",
+      "tree_index": 1,
+      "input_tokens": 1294,
+      "cached_input_tokens": 0,
+      "output_tokens": 211,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0007455
+    },
+    {
+      "case_id": "CMP-011-E",
+      "span_id": "4dd4fb60edb843ee",
+      "tree_index": 3,
+      "input_tokens": 1406,
+      "cached_input_tokens": 1152,
+      "output_tokens": 104,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00030030000000000004
+    },
+    {
+      "case_id": "CMP-011-E",
+      "span_id": "e443093154434bad",
+      "tree_index": 5,
+      "input_tokens": 1544,
+      "cached_input_tokens": 1280,
+      "output_tokens": 902,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.001902
+    },
+    {
+      "case_id": "CMP-012-W",
+      "span_id": "b2ab650d1c0f4851",
+      "tree_index": 1,
+      "input_tokens": 1304,
+      "cached_input_tokens": 0,
+      "output_tokens": 468,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.001262
+    },
+    {
+      "case_id": "CMP-012-W",
+      "span_id": "5ef22a80b2094871",
+      "tree_index": 3,
+      "input_tokens": 1466,
+      "cached_input_tokens": 1152,
+      "output_tokens": 164,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0004353
+    },
+    {
+      "case_id": "CMP-012-W",
+      "span_id": "3f95bfb4abd9411f",
+      "tree_index": 5,
+      "input_tokens": 1888,
+      "cached_input_tokens": 1280,
+      "output_tokens": 586,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.001356
+    },
+    {
+      "case_id": "CMP-012-E",
+      "span_id": "4c230f63623c443c",
+      "tree_index": 1,
+      "input_tokens": 1292,
+      "cached_input_tokens": 0,
+      "output_tokens": 211,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.000745
+    },
+    {
+      "case_id": "CMP-012-E",
+      "span_id": "8cfcc2bde8f64ac4",
+      "tree_index": 3,
+      "input_tokens": 1454,
+      "cached_input_tokens": 1152,
+      "output_tokens": 165,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0004343
+    },
+    {
+      "case_id": "CMP-012-E",
+      "span_id": "aa7b6b9896034430",
+      "tree_index": 5,
+      "input_tokens": 1586,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1161,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0024305
+    },
+    {
+      "case_id": "CMP-001-SWIFT",
+      "span_id": "bcdfd4d7ec0044e1",
+      "tree_index": 1,
+      "input_tokens": 1311,
+      "cached_input_tokens": 0,
+      "output_tokens": 211,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00074975
+    },
+    {
+      "case_id": "CMP-001-SWIFT",
+      "span_id": "8538d03e22ae468d",
+      "tree_index": 3,
+      "input_tokens": 1414,
+      "cached_input_tokens": 1152,
+      "output_tokens": 168,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0004303
+    },
+    {
+      "case_id": "CMP-001-SWIFT",
+      "span_id": "bccf2084ef7a468d",
+      "tree_index": 5,
+      "input_tokens": 1845,
+      "cached_input_tokens": 1280,
+      "output_tokens": 625,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00142325
+    },
+    {
+      "case_id": "CMP-013-TIER3",
+      "span_id": "c96241245c26425c",
+      "tree_index": 1,
+      "input_tokens": 1297,
+      "cached_input_tokens": 0,
+      "output_tokens": 43,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00041025
+    },
+    {
+      "case_id": "CMP-013-TIER3",
+      "span_id": "585d6ab5af2d4f2e",
+      "tree_index": 3,
+      "input_tokens": 1746,
+      "cached_input_tokens": 1152,
+      "output_tokens": 383,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0009433
+    },
+    {
+      "case_id": "C03-TECHMART",
+      "span_id": "e88026d85b814cb0",
+      "tree_index": 1,
+      "input_tokens": 1327,
+      "cached_input_tokens": 1152,
+      "output_tokens": 403,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00087855
+    },
+    {
+      "case_id": "C03-TECHMART",
+      "span_id": "0c8570a18b0f4162",
+      "tree_index": 3,
+      "input_tokens": 1437,
+      "cached_input_tokens": 0,
+      "output_tokens": 31,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00042125
+    },
+    {
+      "case_id": "C03-TECHMART",
+      "span_id": "b6501547e0c34a45",
+      "tree_index": 5,
+      "input_tokens": 1692,
+      "cached_input_tokens": 1280,
+      "output_tokens": 273,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.000681
+    },
+    {
+      "case_id": "C03-TECHMART",
+      "span_id": "6000ae59d94143c0",
+      "tree_index": 8,
+      "input_tokens": 1970,
+      "cached_input_tokens": 1152,
+      "output_tokens": 1112,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.0024573000000000004
+    },
+    {
+      "case_id": "C09-MONTHLY-AFTER",
+      "span_id": "4d56453b58af48f5",
+      "tree_index": 1,
+      "input_tokens": 1309,
+      "cached_input_tokens": 0,
+      "output_tokens": 275,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00087725
+    },
+    {
+      "case_id": "C09-MONTHLY-AFTER",
+      "span_id": "68515c6f9ce44bf0",
+      "tree_index": 3,
+      "input_tokens": 1413,
+      "cached_input_tokens": 1152,
+      "output_tokens": 91,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00027605
+    },
+    {
+      "case_id": "C09-MONTHLY-AFTER",
+      "span_id": "57a8d26be8ba46d5",
+      "tree_index": 5,
+      "input_tokens": 1535,
+      "cached_input_tokens": 1280,
+      "output_tokens": 1418,
+      "model": "gpt-5-mini-2025-08-07",
+      "usd": 0.00293175
+    }
+  ],
+  "triage_usage": []
+}

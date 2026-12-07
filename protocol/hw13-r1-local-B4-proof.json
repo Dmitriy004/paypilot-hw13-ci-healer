@@ -1,0 +1,21 @@
+{
+  "source_upstream": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "baseline_blob": "d55f5d837abb86b02fa68f0efde2fea52ee9e7bf",
+  "fixed_blob": "081bbb7fd2489bc19ae2c3b10ac56202f550ff10",
+  "before": {
+    "D22_fail": 1,
+    "clean_pass": 1,
+    "monthly_D22_actual": 95086,
+    "expected_monthly": 964666
+  },
+  "after": {
+    "D22_pass": 1,
+    "clean_pass": 1,
+    "monthly_D22_actual": 964666,
+    "expected_monthly": 964666
+  },
+  "model_calls": 0,
+  "CI_gate_step_added_by_B4": false,
+  "SUT_path": "stand_candidate/app/agent/tools.py -> disposable stand/app/agent/tools.py",
+  "original_stand_not_modified": true
+}

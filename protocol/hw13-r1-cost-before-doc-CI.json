@@ -1,0 +1,29 @@
+{
+  "original_LLMS": 213,
+  "original_usd": 0.20698305,
+  "runs": [
+    {
+      "run_id": 47808409469,
+      "phase": "gate",
+      "head": "626afba974a08f544a6bf808031aa9c449db8722",
+      "conclusion": "success",
+      "llm_calls": 91,
+      "chat_calls": 30,
+      "standard_tariff_usd": 0.0912735,
+      "reserve_usd": 0.0
+    },
+    {
+      "run_id": 47813361515,
+      "phase": "b4",
+      "head": "cdb2dbb0fbe4369c133f0b0c03c5a542b17cdfce",
+      "conclusion": "success",
+      "llm_calls": 96,
+      "chat_calls": 30,
+      "standard_tariff_usd": 0.0951189,
+      "reserve_usd": 0.0
+    }
+  ],
+  "known_total_LLMS": 400,
+  "known_total_usd": 0.39337545,
+  "total_with_reserve_usd": 0.39337545
+}
