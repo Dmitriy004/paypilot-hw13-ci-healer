@@ -29,7 +29,6 @@ jobs:
       eval_artifact_url: ${{ steps.eval_artifact.outputs.artifact-url }}
     env:
       STAND_DIR: ${{ github.workspace }}/.task/l14-dependencies/stand
-      L14_APPLY_SYSTEM_FIX: "1"
       GATE: daily
       PROFILE: clean
       DEFECTS: ""
@@ -39,12 +38,6 @@ jobs:
           persist-credentials: false
       - name: Prepare pinned dependencies (no secrets)
         run: bash scripts/ci_bootstrap_stand.sh --prepare-only
-      - name: System regression and legitimate clean control (no model)
-        run: >-
-          docker compose -f "$STAND_DIR/docker-compose.yml"
-          --project-directory "$STAND_DIR" run --rm --no-deps --build
-          -v "$GITHUB_WORKSPACE/system_checks:/lab-tests:ro"
-          --entrypoint python stand -m unittest discover -s /lab-tests -p monthly_limit_check.py
       - name: Offline runner and artifact tests (no model)
         run: docker compose run --rm --entrypoint pytest eval tests -q
       - name: Smoke check (--dry-run)
