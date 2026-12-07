@@ -15,7 +15,6 @@
 ```bash
 export STAND_DIR="$PWD/.task/l14-dependencies/stand"
 export L11_DIR="$PWD/.task/l14-dependencies/l11"
-export L14_APPLY_SYSTEM_FIX=1
 bash scripts/ci_bootstrap_stand.sh --prepare-only
 docker compose run --rm --entrypoint pytest eval tests -q
 docker compose run --rm -e SET=l03 eval --dry-run
@@ -31,3 +30,11 @@ python scripts/heal_report.py --healer-dir evals/healer
 Джерела: власний [HW12](https://github.com/Dmitriy004/paypilot-hw12-ci-quality-gate/tree/94d2c5c11c1a8ffdde74118db8094e291945b983), власна лабораторна L14 на a4c3e23 (B1–B6 і історичні C03), офіційний kit sergeytkachenko/paypilot-l14-eval@3fb2574. L11 unit-компаратор успадковано: manual6 та generated15 із погодженого запасного артефакту; це не reference-набір L14. Нові L14 білди, пропозиції та висновки — власного прогону.
 
 Стенд: 74f1995; модель PayPilot gpt-5-mini-2025-08-07; CI-агент gpt-4.1-mini-2025-04-14; as_of 2026-09-15. У цьому репозиторії branch protection не ввімкнена; workflow читає код, коментує PR і не може сам змінювати його чи мерджити. Реліз не виконувався.
+
+## Підготовка незмінного гейта після фідбеку
+
+PR2 поєднав B4 і зміну workflow, тому його зелений результат не вважаю доказом проходження B4 через незмінний гейт. Історію й результати зберігаю.
+
+Окремо готую daily: pinned stand складається з версійованим `stand_candidate/app/agent/tools.py`. Початкова копія точна з upstream74f1995 і ще містить оригінальний D22. `L14_APPLY_SYSTEM_FIX` та B4-specific крок вилучено; склад L03, assertions, пороги, модель і runner збережено. `system_checks/` запускаю окремо як локальний RED/GREEN-доказ, не додаючи перевірки в PR з B4. Старий `patches/l14-monthly-limit.patch` збережено лише як історичний артефакт PR2; bootstrap його більше не читає.
+
+Після фіксації цієї підготовки B4 змінює лише два рядки вихідного файла кандидата. SHA workflow/bootstrap/tests/sets/runner порівнюю між base і head системного PR. Release не отримує candidate; початковий локальний стенд не змінюється.

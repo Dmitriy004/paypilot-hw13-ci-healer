@@ -16,30 +16,25 @@ clone_pinned() {
   fi
   test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
 }
-# System fixes are opt-in and limited to this kit's disposable clone.
-L14_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [ "${L14_APPLY_SYSTEM_FIX:-0}" = "1" ]; then
-  L14_DISPOSABLE="$L14_ROOT/.task/l14-dependencies/stand"
+# Daily builds use the versioned system candidate in an owned disposable clone.
+# This contract is fixed before a system-only PR; there is no B4-specific flag.
+KIT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ "${GATE:-daily}" = "daily" ]; then
+  DISPOSABLE_STAND="$KIT_ROOT/.task/l14-dependencies/stand"
   CANONICAL_STAND="$STAND_PATH"
   if command -v cygpath >/dev/null 2>&1; then
     CANONICAL_STAND="$(cygpath -u "$CANONICAL_STAND")"
   fi
-  if [ "$(realpath -m "$CANONICAL_STAND")" != "$L14_DISPOSABLE" ]; then
-    echo "Refusing system patch outside disposable L14 stand clone" >&2
+  if [ "$(realpath -m "$CANONICAL_STAND")" != "$DISPOSABLE_STAND" ]; then
+    echo "Refusing candidate copy outside disposable stand clone" >&2
     exit 2
   fi
+  test -f "$KIT_ROOT/stand_candidate/app/agent/tools.py"
 fi
 clone_pinned https://github.com/sergeytkachenko/paypilot-stand-shared.git "$STAND_SHA" "$STAND_PATH"
 clone_pinned https://github.com/Dmitriy004/paypilot-hw10-ai-adoption-resit.git "$L11_SHA" "$L11_PATH"
-# Patch only the explicitly selected disposable daily stand. Release stays unpatched.
-if [ "${L14_APPLY_SYSTEM_FIX:-0}" = "1" ]; then
-  PATCH_PATH="$L14_ROOT/patches/l14-monthly-limit.patch"
-  if git -C "$STAND_PATH" apply --reverse --check "$PATCH_PATH" 2>/dev/null; then
-    : # already applied by --prepare-only
-  else
-    git -C "$STAND_PATH" apply --check "$PATCH_PATH"
-    git -C "$STAND_PATH" apply "$PATCH_PATH"
-  fi
+if [ "${GATE:-daily}" = "daily" ]; then
+  cp -- "$KIT_ROOT/stand_candidate/app/agent/tools.py" "$STAND_PATH/app/agent/tools.py"
 fi
 test -f "$L11_PATH/tests/manual/test_fx_manual.py"
 test -f "$L11_PATH/tests/generated/test_fx_generated.py"

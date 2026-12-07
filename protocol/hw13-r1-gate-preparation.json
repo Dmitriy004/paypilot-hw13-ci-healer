@@ -1,0 +1,17 @@
+{
+  "phase": "gate preparation before B4",
+  "baseline_candidate_original": true,
+  "candidate_sha256": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+  "offline_passed": 39,
+  "system_control": {
+    "D22_failed": 1,
+    "clean_passed": 1,
+    "actual_D22_monthly": 95086,
+    "expected_monthly": 964666
+  },
+  "model_calls": 0,
+  "tests_changed_only_in_separate_gate_PR": true,
+  "golden_set_assertions_runner_unchanged": true,
+  "source_shared_stand_modified": false,
+  "rationale": "Restore original L13 daily financial gate; the B4-specific system step from mixed PR2 is kept as a separate local regression rather than part of the future system-only PR."
+}
